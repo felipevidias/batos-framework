@@ -1,0 +1,57 @@
+Autodual ToSConOp seed extraction report
+========================================
+
+Concept: MIN-like dark ToS cores validated/scored by MAX-like ancestor support.
+Downstream protocol remains Macke-style centroid watershed.
+
+Command parameters:
+  image: /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/01_preprocess/synthetic_crop01_flatten_lambda15p0_8u.tif
+  out_dir: /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/02_tos_seed
+  flatten: False
+  flatten_sigma_xy: 35.0
+  flatten_sigma_z: 0.0
+  height_factor: 0.012
+  area_factor: 22.0
+  area_min: 2
+  area_max: 2200
+  delta_parent_min: 0
+  dark_percentile_max: 78.0
+  support_area_min: 20
+  support_area_max: 45000
+  support_max_steps: 16
+  require_max_support: False
+  support_area_ratio_preferred: 18.0
+  support_area_ratio_width: 80.0
+  support_contrast_norm: 80.0
+  delta_norm: 20.0
+  area_preferred_position: 0.42
+  area_preferred_width: 0.55
+  w_height: 0.22
+  w_delta: 0.12
+  w_area: 0.18
+  w_dark: 0.18
+  w_support: 0.3
+  min_score: 0.35
+  max_selected_nodes: 900
+  cleanup_open_radius: 0
+  cleanup_close_radius: 0
+  component_min: 2
+  component_max: 1500
+
+Tree statistics:
+  num_tree_nodes: 1087919
+  num_min_like_nodes: 38272
+  num_max_like_nodes: 164910
+  num_candidates_after_autodual_scoring: 1
+  max_min_height: 6.0
+  max_max_height: 255.0
+  avg_min_like_area: 3.1627821906354514
+  dark_alt_max: 71.0
+
+Seed/component statistics:
+  num_components_kept: 1
+  seed_voxels: 67
+  seed_mean_0_255: 0.019310845269097224
+  component_size_min: 67
+  component_size_max: 67
+  component_size_mean: 67.0
