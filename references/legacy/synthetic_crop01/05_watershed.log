@@ -1,0 +1,12 @@
+[batos-distance] image shape          : (96, 96, 96)
+[batos-distance] otsu threshold       : 120
+[batos-distance] used threshold       : 110
+[batos-distance] foreground voxels    : 84158
+[batos-distance] raw marker components: 202
+[batos-distance] markers inside fg    : 202
+[batos-distance] final labels         : 202
+[batos-distance] wrote labels         : /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/05_watershed/batos_distance_labels.tif
+[batos-distance] wrote overlay        : /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/05_watershed/batos_distance_overlay_rgb.tif
+[batos-distance] open:
+gmic /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/05_watershed/batos_distance_overlay_rgb.tif a z
+gmic /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/05_watershed/batos_distance_colored_labels_rgb.tif a z

@@ -1,0 +1,19 @@
+[bgreject-v14] otsu=129, percentile40.0=55.000, dark_threshold=55
+[bgreject-v14] dark voxels     = 371867
+[bgreject-v14] external dark   = 358259
+[bgreject-v14] internal dark   = 13608
+[bgreject-v14] raw seed comps  = 1
+[bgreject-v14] candidates pre-NMS = 1
+[bgreject-v14] rejected by NMS = 0
+[bgreject-v14] kept final      = 1
+[bgreject-v14] rejected seed_area              = 0
+[bgreject-v14] rejected external_background    = 0
+[bgreject-v14] rejected not_internal_dark      = 0
+[bgreject-v14] rejected center_not_dark        = 0
+[bgreject-v14] rejected low_ring_contrast      = 0
+[bgreject-v14] rejected ring_too_external      = 0
+[bgreject-v14] wrote = /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/03_background
+[bgreject-v14] open first:
+  gmic /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/03_background/synthetic_crop01_external_internal_overlay_rgb.tif a z
+  gmic /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/03_background/synthetic_crop01_bgreject_seed_overlay_rgb.tif a z
+  gmic /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/03_background/synthetic_crop01_bgreject_centroids_overlay_rgb.tif a z

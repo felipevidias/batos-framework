@@ -1,0 +1,4 @@
+wrote: /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/06_metrics/synthetic_crop01_recovery_instance_metrics.csv
+wrote: /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/06_metrics/synthetic_crop01_recovery_matches.csv
+
+synthetic_crop01_recovery @ IoU 0.50: GT=18, pred_total=8, pred_eval=8, TP=7, FP=1, FN=11, P=0.8750, R=0.3889, F1=0.5385, overseg=0.444

@@ -1,0 +1,7 @@
+[filter-size] input labels : /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/05_watershed/batos_distance_labels.tif
+[filter-size] min-size     : 500
+[filter-size] before labels: 202
+[filter-size] after labels : 8
+[filter-size] removed      : 194
+[filter-size] wrote labels : /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/05_watershed/batos_distance_filtered_min500_labels.tif
+[filter-size] wrote color  : /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/05_watershed/batos_distance_filtered_min500_colored_labels_rgb.tif

@@ -1,0 +1,6 @@
+[flatten-v11] input       = /Users/felipevidias/Developer/batos-3d-grain-segmentation/sample_data/synthetic_crop01_gray_8u.tif
+[flatten-v11] out_dir     = /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/01_preprocess
+[flatten-v11] lambda_xy   = 15.0
+[flatten-v11] original    = /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/01_preprocess/synthetic_crop01_original_8u.tif
+[flatten-v11] flattened   = /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/01_preprocess/synthetic_crop01_flatten_lambda15p0_8u.tif
+[flatten-v11] flat stats  = min 0, max 255, mean 66.948, std 46.666

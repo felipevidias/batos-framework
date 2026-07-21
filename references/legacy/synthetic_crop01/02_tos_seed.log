@@ -1,0 +1,13 @@
+[ToSConOp autodual] Reading /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/01_preprocess/synthetic_crop01_flatten_lambda15p0_8u.tif
+[ToSConOp autodual] Building 3D Tree of Shapes with Higra...
+[ToSConOp autodual] Computing attributes...
+[ToSConOp autodual] nodes=1087919 min_like=38272 max_like=164910 candidates=1
+[ToSConOp autodual] max_min_height=6.000 avg_min_area=3.163 dark_alt_max=71.000
+[ToSConOp autodual] Wrote seed mask    : /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/02_tos_seed/synthetic_crop01_flatten_lambda15p0_8u_tosconop_autodual_seed_raw.tif
+[ToSConOp autodual] Wrote centroids    : /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/02_tos_seed/synthetic_crop01_flatten_lambda15p0_8u_tosconop_autodual_seed_centroids.tif
+[ToSConOp autodual] Wrote candidates   : /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/02_tos_seed/synthetic_crop01_flatten_lambda15p0_8u_tosconop_autodual_candidates.csv
+[ToSConOp autodual] Wrote report       : /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/02_tos_seed/synthetic_crop01_flatten_lambda15p0_8u_tosconop_autodual_seed_report.txt
+[ToSConOp autodual] selected nodes     = 1
+[ToSConOp autodual] seed voxels        = 67
+[ToSConOp autodual] core components    = 1
+[ToSConOp autodual] seed mean 0..255   = 0.019311

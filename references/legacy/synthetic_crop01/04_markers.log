@@ -1,0 +1,13 @@
+[BA-TOS] internal dark components = 9120
+[BA-TOS] candidates before NMS    = 585
+[BA-TOS] rejected by NMS          = 383
+[BA-TOS] kept markers             = 202
+[BA-TOS] rejected area       = 8408
+[BA-TOS] rejected shape      = 0
+[BA-TOS] rejected center     = 0
+[BA-TOS] rejected contrast   = 127
+[BA-TOS] wrote = /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/04_markers
+[BA-TOS] open:
+  gmic /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/04_markers/synthetic_crop01_batos_internal_dark_overlay_rgb.tif a z
+  gmic /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/04_markers/synthetic_crop01_batos_marker_components_overlay_rgb.tif a z
+  gmic /Users/felipevidias/Developer/batos-runs/recovery-synthetic-crop01/04_markers/synthetic_crop01_batos_marker_centroids_overlay_rgb.tif a z
