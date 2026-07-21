@@ -1,6 +1,11 @@
 [console_scripts]
 batos-background = batos.cli.background:main
+batos-benchmark-manifest = batos.cli.benchmark_manifest:main
 batos-evaluate = batos.cli.evaluate:main
+batos-local-split = batos.cli.local_split:main
+batos-local-split-auto = batos.cli.local_split_auto:main
 batos-markers = batos.cli.markers:main
 batos-preprocess = batos.cli.preprocess:main
+batos-segment = batos.cli.segment:main
+batos-split-disconnected = batos.cli.split_disconnected:main
 batos-tos-seed = batos.cli.tos_seed:main
