@@ -1,0 +1,7 @@
+platform: macos
+data_root: /Volumes/BA-TOS-DATA
+runs_root: /Volumes/BA-TOS-RUNS
+cache_root: /Volumes/BA-TOS-CACHE
+manifest: manifests/crops_12.local.csv
+workers: 1
+keep_intermediates: true

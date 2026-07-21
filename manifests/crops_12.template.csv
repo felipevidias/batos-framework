@@ -1,0 +1,13 @@
+include,scan_id,crop_id,image,ground_truth,macke_prediction,otsu_prediction,batos_prediction,batos_ls_auto_prediction,voxel_spacing_z,voxel_spacing_y,voxel_spacing_x,split,notes
+false,TODO,crop01,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,development,
+false,TODO,crop02,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,development,
+false,TODO,crop03,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,development,
+false,TODO,crop04,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,validation,
+false,TODO,crop05,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,validation,
+false,TODO,crop06,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,validation,
+false,TODO,crop07,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,test,
+false,TODO,crop08,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,test,
+false,TODO,crop09,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,test,
+false,TODO,crop10,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,test,
+false,TODO,crop11,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,test,
+false,TODO,crop12,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,TODO,test,

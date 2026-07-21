@@ -30,3 +30,9 @@ cache/
 .coverage
 htmlcov/
 runs/
+# Local BA-TOS data and machine-specific configuration
+*.local.yaml
+*.local.csv
+data_external/
+runs_external/
+cache_external/
