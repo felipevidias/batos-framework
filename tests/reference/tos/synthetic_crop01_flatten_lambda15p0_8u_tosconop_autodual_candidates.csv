@@ -1,0 +1,2 @@
+rank,node,score,area,height,alt,parent_alt,delta_parent,support,support_area,support_height,support_contrast,support_steps,h_score,delta_score,area_score,dark_score,support_score
+1,905162,0.41472568025077267,67,-6.0,69,70,1,906437,4014,24.0,163.0,16,0.0,0.05,0.9036320925466993,0.028169014084507043,0.8033382701905185
