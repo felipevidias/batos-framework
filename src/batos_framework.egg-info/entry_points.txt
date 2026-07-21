@@ -1,4 +1,5 @@
 [console_scripts]
 batos-background = batos.cli.background:main
+batos-markers = batos.cli.markers:main
 batos-preprocess = batos.cli.preprocess:main
 batos-tos-seed = batos.cli.tos_seed:main
