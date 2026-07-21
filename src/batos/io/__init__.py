@@ -1,3 +1,3 @@
-from batos.io.volume import load_tiff_volume
+from batos.io.volume import read_grayscale_volume, write_volume
 
-__all__ = ["load_tiff_volume"]
+__all__ = ["read_grayscale_volume", "write_volume"]

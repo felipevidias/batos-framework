@@ -1,40 +1,45 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "batos-framework"
 version = "0.1.0"
-description = "Framework for 3D grain instance segmentation using Tree of Shapes"
+description = "Framework for boundary-aware 3D grain instance segmentation"
 readme = "README.md"
-requires-python = ">=3.11,<3.13"
+requires-python = ">=3.12"
 authors = [
     { name = "Felipe Vilhena Dias" }
 ]
 dependencies = [
-    "numpy>=1.26",
-    "scipy>=1.12",
-    "scikit-image>=0.23",
-    "tifffile>=2024.2.12",
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "scikit-image>=0.25",
+    "tifffile>=2025.1",
+    "higra>=0.6.13",
     "pandas>=2.2",
-    "matplotlib>=3.8",
+    "matplotlib>=3.9",
     "pyyaml>=6.0",
+    "psutil>=6.0",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=8.0",
-    "ruff>=0.4",
-    "mypy>=1.10",
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "ruff>=0.9",
 ]
 
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+[project.scripts]
+batos-preprocess = "batos.cli.preprocess:main"
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/batos"]
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
 testpaths = ["tests"]
+addopts = "-ra"
 
 [tool.ruff]
 line-length = 100
-target-version = "py311"
+target-version = "py312"

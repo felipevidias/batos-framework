@@ -1,0 +1,2 @@
+[console_scripts]
+batos-preprocess = batos.cli.preprocess:main

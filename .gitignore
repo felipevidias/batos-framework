@@ -24,3 +24,9 @@ cache/
 *.h5
 *.npz
 *.npy
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+runs/

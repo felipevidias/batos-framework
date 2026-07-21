@@ -1,0 +1,28 @@
+Metadata-Version: 2.4
+Name: batos-framework
+Version: 0.1.0
+Summary: Framework for boundary-aware 3D grain instance segmentation
+Author: Felipe Vilhena Dias
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: numpy>=2.0
+Requires-Dist: scipy>=1.14
+Requires-Dist: scikit-image>=0.25
+Requires-Dist: tifffile>=2025.1
+Requires-Dist: higra>=0.6.13
+Requires-Dist: pandas>=2.2
+Requires-Dist: matplotlib>=3.9
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: psutil>=6.0
+Provides-Extra: dev
+Requires-Dist: pytest>=8.3; extra == "dev"
+Requires-Dist: pytest-cov>=6.0; extra == "dev"
+Requires-Dist: ruff>=0.9; extra == "dev"
+Dynamic: license-file
+
+# BA-TOS Framework
+
+Scientific framework for 3D grain instance segmentation using Tree of Shapes.
+
+Work in progress.
