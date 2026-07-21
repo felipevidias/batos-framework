@@ -33,6 +33,7 @@ dev = [
 [project.scripts]
 batos-preprocess = "batos.cli.preprocess:main"
 batos-tos-seed = "batos.cli.tos_seed:main"
+batos-background = "batos.cli.background:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
