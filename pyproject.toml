@@ -35,6 +35,7 @@ batos-preprocess = "batos.cli.preprocess:main"
 batos-tos-seed = "batos.cli.tos_seed:main"
 batos-background = "batos.cli.background:main"
 batos-markers = "batos.cli.markers:main"
+batos-evaluate = "batos.cli.evaluate:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
