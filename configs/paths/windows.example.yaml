@@ -1,0 +1,7 @@
+platform: windows
+data_root: D:/BA-TOS-DATA
+runs_root: D:/BA-TOS-RUNS
+cache_root: D:/BA-TOS-CACHE
+manifest: manifests/crops_12.local.csv
+workers: 1
+keep_intermediates: true
