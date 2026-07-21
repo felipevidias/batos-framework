@@ -1,25 +1,23 @@
-# BA-TOS-LS/AUTO development batch
+# BA-TOS Research Tooling Batch
 
-This package is meant to be extracted into the root of the current
-`batos-framework` repository.
+This batch adds the research infrastructure that follows historical pipeline migration:
 
-It adds:
+- versioned workflow presets;
+- controlled ablation plans and execution;
+- one-factor sensitivity analysis;
+- split/merge/complex structural metrics;
+- explainable per-instance confidence;
+- Macke versus BA-TOS multi-method benchmark;
+- paired Wilcoxon tests with Holm correction;
+- post-hoc run analysis from `run_manifest.json`;
+- wall-time and resident-memory profiling;
+- Mac and Windows experiment protocols;
+- unit tests and manifest templates.
 
-- BA-TOS-LS with fixed parameters;
-- BA-TOS-LS-AUTO paper preset;
-- BA-TOS-LS-AUTO pilot-tile preset;
-- disconnected-label splitting;
-- end-to-end YAML workflow;
-- manifest-based batch benchmark;
-- regression and synthetic local-split tests;
-- archival copy of recovered paper scripts when `batos-recovery` is present.
-
-Run:
+Install from the `batos-framework` repository root after copying the batch files:
 
 ```bash
-cd ~/Developer/batos-framework
-python install_batch.py
+python install_research_batch.py
 ```
 
-The installer patches `pyproject.toml`, refreshes editable installation, runs
-Ruff, and executes the full test suite.
+The confidence score is an explainable diagnostic score. It must not be described as a calibrated probability until calibration is evaluated on annotated data.

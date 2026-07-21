@@ -1,0 +1,3 @@
+scan,crop_id,image,gt
+EFRGP01_00,crop01,/data/images/EFRGP01_00_crop01_gray_8u.tif,/data/gt/EFRGP01_00_crop01_labels.tif
+EFRGP01_00,crop02,/data/images/EFRGP01_00_crop02_gray_8u.tif,/data/gt/EFRGP01_00_crop02_labels.tif

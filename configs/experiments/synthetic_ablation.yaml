@@ -1,0 +1,26 @@
+name: synthetic-core-ablation
+base_config: ../synthetic_ls_auto.yaml
+output_dir: runs/ablation-synthetic
+variants:
+  - name: full_batos_ls_auto
+    overrides: {}
+  - name: no_local_split
+    overrides:
+      local_split.enabled: false
+      evaluation.method_name: BA-TOS
+  - name: permissive_background
+    overrides:
+      background.max_external_overlap: 1.0
+      background.min_internal_overlap: 0.0
+      background.center_dark_max: 255.0
+      background.min_ring_contrast: -255.0
+      background.max_ring_external_coverage: 1.0
+      evaluation.method_name: BA-TOS-ABL-NO-BG-FILTER
+  - name: no_marker_nms
+    overrides:
+      markers.nms_minimum_distance: 0.0
+      evaluation.method_name: BA-TOS-ABL-NO-MARKER-NMS
+  - name: no_size_filter
+    overrides:
+      size_filter.minimum_size: 0
+      evaluation.method_name: BA-TOS-ABL-NO-SIZE-FILTER
