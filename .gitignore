@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# macOS
+.DS_Store
+
+# VSCode
+.vscode/
+
+# Dados
+datasets/
+outputs/
+results/
+cache/
+
+# Grandes arquivos
+*.tif
+*.tiff
+*.raw
+*.nii
+*.nii.gz
+*.h5
+*.npz
+*.npy
