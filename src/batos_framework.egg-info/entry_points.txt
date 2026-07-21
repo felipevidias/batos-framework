@@ -1,4 +1,5 @@
 [console_scripts]
+batos = batos.cli.main:main
 batos-ablation = batos.cli.ablation:main
 batos-analyze-run = batos.cli.analyze_run:main
 batos-background = batos.cli.background:main
