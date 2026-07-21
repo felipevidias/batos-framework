@@ -1,0 +1,5 @@
+# Example values for the batos-sensitivity CLI.
+base_config: configs/synthetic_ls_auto.yaml
+parameter: local_split.merge_volume_factor
+values: [1.4, 1.6, 1.8, 2.0, 2.2]
+output_dir: runs/sensitivity-merge-volume-factor

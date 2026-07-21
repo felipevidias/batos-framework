@@ -1,11 +1,19 @@
 [console_scripts]
+batos-ablation = batos.cli.ablation:main
+batos-analyze-run = batos.cli.analyze_run:main
 batos-background = batos.cli.background:main
 batos-benchmark-manifest = batos.cli.benchmark_manifest:main
+batos-compare-methods = batos.cli.compare_methods:main
+batos-confidence = batos.cli.confidence:main
 batos-evaluate = batos.cli.evaluate:main
 batos-local-split = batos.cli.local_split:main
 batos-local-split-auto = batos.cli.local_split_auto:main
 batos-markers = batos.cli.markers:main
 batos-preprocess = batos.cli.preprocess:main
+batos-preset = batos.cli.preset:main
+batos-profile-workflow = batos.cli.profile_workflow:main
 batos-segment = batos.cli.segment:main
+batos-sensitivity = batos.cli.sensitivity:main
 batos-split-disconnected = batos.cli.split_disconnected:main
+batos-structural-errors = batos.cli.structural_errors:main
 batos-tos-seed = batos.cli.tos_seed:main

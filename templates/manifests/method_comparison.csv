@@ -1,0 +1,5 @@
+scan,crop_id,method,gt,pred,include
+EFRGP01_00,crop01,Macke,/data/gt/EFRGP01_00_crop01_labels.tif,/data/pred/macke/EFRGP01_00_crop01_labels.tif,true
+EFRGP01_00,crop01,Otsu+WS,/data/gt/EFRGP01_00_crop01_labels.tif,/data/pred/otsu_ws/EFRGP01_00_crop01_labels.tif,true
+EFRGP01_00,crop01,BA-TOS,/data/gt/EFRGP01_00_crop01_labels.tif,/data/pred/batos/EFRGP01_00_crop01_labels.tif,true
+EFRGP01_00,crop01,BA-TOS-LS-AUTO,/data/gt/EFRGP01_00_crop01_labels.tif,/data/pred/batos_ls_auto/EFRGP01_00_crop01_labels.tif,true
