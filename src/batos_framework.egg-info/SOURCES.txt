@@ -4,13 +4,19 @@ pyproject.toml
 src/batos/__init__.py
 src/batos/cli/__init__.py
 src/batos/cli/preprocess.py
+src/batos/cli/tos_seed.py
 src/batos/evaluation/__init__.py
 src/batos/io/__init__.py
 src/batos/io/volume.py
+src/batos/markers/__init__.py
+src/batos/markers/tos_seed.py
 src/batos/preprocessing/__init__.py
 src/batos/preprocessing/flatten.py
 src/batos/preprocessing/intensity.py
 src/batos/preprocessing/pipeline.py
+src/batos/trees/__init__.py
+src/batos/trees/autodual.py
+src/batos/trees/pipeline.py
 src/batos/visualization/__init__.py
 src/batos_framework.egg-info/PKG-INFO
 src/batos_framework.egg-info/SOURCES.txt
@@ -20,4 +26,5 @@ src/batos_framework.egg-info/requires.txt
 src/batos_framework.egg-info/top_level.txt
 tests/test_preprocess_pipeline.py
 tests/test_preprocessing_regression.py
+tests/test_tos_autodual_regression.py
 tests/test_volume_io.py
