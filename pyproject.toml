@@ -37,6 +37,11 @@ batos-background = "batos.cli.background:main"
 batos-markers = "batos.cli.markers:main"
 batos-evaluate = "batos.cli.evaluate:main"
 
+batos-local-split = "batos.cli.local_split:main"
+batos-local-split-auto = "batos.cli.local_split_auto:main"
+batos-split-disconnected = "batos.cli.split_disconnected:main"
+batos-segment = "batos.cli.segment:main"
+batos-benchmark-manifest = "batos.cli.benchmark_manifest:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
@@ -45,5 +50,6 @@ testpaths = ["tests"]
 addopts = "-ra"
 
 [tool.ruff]
+extend-exclude = ["legacy", "references/legacy"]
 line-length = 100
 target-version = "py312"
