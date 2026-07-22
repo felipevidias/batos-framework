@@ -1,4 +1,6 @@
 import batos
+
+
 def test_public_api_exposes_only_unified_entrypoint():
     assert callable(batos.segment)
     assert "segment" in batos.__all__

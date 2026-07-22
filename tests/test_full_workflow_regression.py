@@ -17,12 +17,8 @@ def test_full_legacy_pipeline_reproduces_synthetic_reference(
     result = run_full_pipeline(
         {
             "input": {
-                "image": str(
-                    DATA_DIR / "synthetic_crop01_gray_8u.tif"
-                ),
-                "ground_truth": str(
-                    DATA_DIR / "synthetic_crop01_label.tif"
-                ),
+                "image": str(DATA_DIR / "synthetic_crop01_gray_8u.tif"),
+                "ground_truth": str(DATA_DIR / "synthetic_crop01_label.tif"),
             },
             "output_dir": str(tmp_path / "full"),
             "prefix": "synthetic_crop01",
@@ -107,9 +103,7 @@ def test_full_legacy_pipeline_reproduces_synthetic_reference(
 
     migrated = read_grayscale_volume(result.final_labels_path)
     legacy = read_grayscale_volume(
-        REFERENCE_DIR
-        / "postprocessing"
-        / "batos_distance_filtered_min500_labels.tif"
+        REFERENCE_DIR / "postprocessing" / "batos_distance_filtered_min500_labels.tif"
     )
 
     assert np.array_equal(migrated, legacy)

@@ -10,9 +10,7 @@ DATA_DIR = Path(__file__).parent / "data"
 
 
 def test_read_synthetic_volume() -> None:
-    volume = read_grayscale_volume(
-        DATA_DIR / "synthetic_crop01_gray_8u.tif"
-    )
+    volume = read_grayscale_volume(DATA_DIR / "synthetic_crop01_gray_8u.tif")
 
     assert volume.shape == (96, 96, 96)
     assert volume.dtype == np.uint8

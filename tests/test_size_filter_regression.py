@@ -11,11 +11,7 @@ REFERENCE_DIR = TEST_DIR / "reference"
 
 
 def test_size_filter_matches_legacy() -> None:
-    labels = read_grayscale_volume(
-        REFERENCE_DIR
-        / "watershed"
-        / "batos_distance_labels.tif"
-    )
+    labels = read_grayscale_volume(REFERENCE_DIR / "watershed" / "batos_distance_labels.tif")
 
     result = filter_labels_by_size(
         labels=labels,
@@ -24,9 +20,7 @@ def test_size_filter_matches_legacy() -> None:
     )
 
     legacy = read_grayscale_volume(
-        REFERENCE_DIR
-        / "postprocessing"
-        / "batos_distance_filtered_min500_labels.tif"
+        REFERENCE_DIR / "postprocessing" / "batos_distance_filtered_min500_labels.tif"
     )
 
     assert np.array_equal(result.labels, legacy)

@@ -13,21 +13,14 @@ from batos.io import read_grayscale_volume
 TEST_DIR = Path(__file__).parent
 DATA_DIR = TEST_DIR / "data"
 REFERENCE_DIR = TEST_DIR / "reference"
-EVALUATION_REFERENCE = (
-    REFERENCE_DIR / "evaluation"
-)
+EVALUATION_REFERENCE = REFERENCE_DIR / "evaluation"
 
 
 def test_instance_evaluation_matches_legacy() -> None:
-    ground_truth = read_grayscale_volume(
-        DATA_DIR
-        / "synthetic_crop01_label.tif"
-    )
+    ground_truth = read_grayscale_volume(DATA_DIR / "synthetic_crop01_label.tif")
 
     prediction = read_grayscale_volume(
-        REFERENCE_DIR
-        / "postprocessing"
-        / "batos_distance_filtered_min500_labels.tif"
+        REFERENCE_DIR / "postprocessing" / "batos_distance_filtered_min500_labels.tif"
     )
 
     result = evaluate_instances(
@@ -76,21 +69,13 @@ def test_instance_evaluation_matches_legacy() -> None:
 
     assert len(result.matches) == 7
 
-    legacy_metrics_path = (
-        EVALUATION_REFERENCE
-        / (
-            "synthetic_crop01_recovery_"
-            "instance_metrics.csv"
-        )
-    )
+    legacy_metrics_path = EVALUATION_REFERENCE / ("synthetic_crop01_recovery_instance_metrics.csv")
 
     with legacy_metrics_path.open(
         newline="",
         encoding="utf-8",
     ) as csv_file:
-        legacy_rows = list(
-            csv.DictReader(csv_file)
-        )
+        legacy_rows = list(csv.DictReader(csv_file))
 
     assert len(legacy_rows) == 1
 
@@ -118,18 +103,13 @@ def test_instance_evaluation_matches_legacy() -> None:
         metric.f1,
     )
 
-    legacy_matches_path = (
-        EVALUATION_REFERENCE
-        / "synthetic_crop01_recovery_matches.csv"
-    )
+    legacy_matches_path = EVALUATION_REFERENCE / "synthetic_crop01_recovery_matches.csv"
 
     with legacy_matches_path.open(
         newline="",
         encoding="utf-8",
     ) as csv_file:
-        legacy_matches = list(
-            csv.DictReader(csv_file)
-        )
+        legacy_matches = list(csv.DictReader(csv_file))
 
     migrated_matches = sorted(
         result.matches,
@@ -149,22 +129,16 @@ def test_instance_evaluation_matches_legacy() -> None:
         ),
     )
 
-    assert len(migrated_matches) == len(
-        legacy_matches
-    )
+    assert len(migrated_matches) == len(legacy_matches)
 
     for migrated, legacy_match in zip(
         migrated_matches,
         legacy_matches,
         strict=True,
     ):
-        assert migrated.gt_id == int(
-            legacy_match["gt_id"]
-        )
+        assert migrated.gt_id == int(legacy_match["gt_id"])
 
-        assert migrated.pred_id == int(
-            legacy_match["pred_id"]
-        )
+        assert migrated.pred_id == int(legacy_match["pred_id"])
 
         assert np.isclose(
             migrated.iou,

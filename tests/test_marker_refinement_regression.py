@@ -16,14 +16,10 @@ BACKGROUND_REFERENCE = REFERENCE_DIR / "background"
 
 
 def test_marker_refinement_matches_legacy_outputs() -> None:
-    flattened = read_grayscale_volume(
-        REFERENCE_DIR
-        / "synthetic_crop01_flatten_lambda15p0_8u.tif"
-    )
+    flattened = read_grayscale_volume(REFERENCE_DIR / "synthetic_crop01_flatten_lambda15p0_8u.tif")
 
     internal_dark = read_grayscale_volume(
-        BACKGROUND_REFERENCE
-        / "synthetic_crop01_internal_dark_candidates.tif"
+        BACKGROUND_REFERENCE / "synthetic_crop01_internal_dark_candidates.tif"
     )
 
     result = refine_internal_dark_markers(
@@ -47,18 +43,15 @@ def test_marker_refinement_matches_legacy_outputs() -> None:
     )
 
     legacy_components = read_grayscale_volume(
-        MARKER_REFERENCE
-        / "synthetic_crop01_batos_marker_components_raw.tif"
+        MARKER_REFERENCE / "synthetic_crop01_batos_marker_components_raw.tif"
     )
 
     legacy_centroids = read_grayscale_volume(
-        MARKER_REFERENCE
-        / "synthetic_crop01_batos_marker_centroids.tif"
+        MARKER_REFERENCE / "synthetic_crop01_batos_marker_centroids.tif"
     )
 
     legacy_seed16 = read_grayscale_volume(
-        MARKER_REFERENCE
-        / "synthetic_crop01_batos_marker_seed16_for_macke.tif"
+        MARKER_REFERENCE / "synthetic_crop01_batos_marker_seed16_for_macke.tif"
     )
 
     assert np.array_equal(

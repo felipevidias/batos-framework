@@ -17,12 +17,7 @@ def sphere(
     z, y, x = np.indices(shape)
     center_z, center_y, center_x = center
 
-    return (
-        (z - center_z) ** 2
-        + (y - center_y) ** 2
-        + (x - center_x) ** 2
-        <= radius**2
-    )
+    return (z - center_z) ** 2 + (y - center_y) ** 2 + (x - center_x) ** 2 <= radius**2
 
 
 def test_manual_local_split_separates_a_dumbbell() -> None:

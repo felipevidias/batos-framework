@@ -23,10 +23,7 @@ def test_preprocess_pipeline_writes_expected_outputs(
     assert result.flattened_path.is_file()
 
     assert result.original_path.name == "synthetic_crop01_original_8u.tif"
-    assert (
-        result.flattened_path.name
-        == "synthetic_crop01_flatten_lambda15p0_8u.tif"
-    )
+    assert result.flattened_path.name == "synthetic_crop01_flatten_lambda15p0_8u.tif"
 
     written = read_grayscale_volume(result.flattened_path)
 

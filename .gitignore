@@ -16,8 +16,15 @@ results/
 cache/
 
 # Grandes arquivos
+# Large datasets
 *.tif
 *.tiff
+
+# Regression fixtures (keep under version control)
+!tests/data/**/*.tif
+!tests/data/*.tif
+!tests/reference/**/*.tif
+!tests/reference/*.tif
 *.raw
 *.nii
 *.nii.gz

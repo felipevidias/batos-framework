@@ -19,33 +19,18 @@ TEST_DIR = Path(__file__).parent
 REFERENCE_DIR = TEST_DIR / "reference"
 TOS_REFERENCE_DIR = REFERENCE_DIR / "tos"
 
-FLATTENED_VOLUME = (
-    REFERENCE_DIR
-    / "synthetic_crop01_flatten_lambda15p0_8u.tif"
+FLATTENED_VOLUME = REFERENCE_DIR / "synthetic_crop01_flatten_lambda15p0_8u.tif"
+
+LEGACY_SEED = TOS_REFERENCE_DIR / (
+    "synthetic_crop01_flatten_lambda15p0_8u_tosconop_autodual_seed_raw.tif"
 )
 
-LEGACY_SEED = (
-    TOS_REFERENCE_DIR
-    / (
-        "synthetic_crop01_flatten_lambda15p0_8u_"
-        "tosconop_autodual_seed_raw.tif"
-    )
+LEGACY_CENTROIDS = TOS_REFERENCE_DIR / (
+    "synthetic_crop01_flatten_lambda15p0_8u_tosconop_autodual_seed_centroids.tif"
 )
 
-LEGACY_CENTROIDS = (
-    TOS_REFERENCE_DIR
-    / (
-        "synthetic_crop01_flatten_lambda15p0_8u_"
-        "tosconop_autodual_seed_centroids.tif"
-    )
-)
-
-LEGACY_CANDIDATES = (
-    TOS_REFERENCE_DIR
-    / (
-        "synthetic_crop01_flatten_lambda15p0_8u_"
-        "tosconop_autodual_candidates.csv"
-    )
+LEGACY_CANDIDATES = TOS_REFERENCE_DIR / (
+    "synthetic_crop01_flatten_lambda15p0_8u_tosconop_autodual_candidates.csv"
 )
 
 
@@ -86,9 +71,7 @@ def test_tos_autodual_matches_legacy_outputs() -> None:
     )
 
     legacy_seed = read_grayscale_volume(LEGACY_SEED)
-    legacy_centroids = read_grayscale_volume(
-        LEGACY_CENTROIDS
-    )
+    legacy_centroids = read_grayscale_volume(LEGACY_CENTROIDS)
 
     assert np.array_equal(
         cleanup_result.seed,
@@ -105,30 +88,18 @@ def test_tos_autodual_matches_legacy_outputs() -> None:
     assert statistics["num_tree_nodes"] == 1_087_919
     assert statistics["num_min_like_nodes"] == 38_272
     assert statistics["num_max_like_nodes"] == 164_910
-    assert (
-        statistics[
-            "num_candidates_after_autodual_scoring"
-        ]
-        == 1
-    )
+    assert statistics["num_candidates_after_autodual_scoring"] == 1
 
     assert cleanup_result.statistics["seed_voxels"] == 67
-    assert (
-        cleanup_result.statistics["num_components_kept"]
-        == 1
-    )
+    assert cleanup_result.statistics["num_components_kept"] == 1
 
     with LEGACY_CANDIDATES.open(
         newline="",
         encoding="utf-8",
     ) as csv_file:
-        legacy_candidates = list(
-            csv.DictReader(csv_file)
-        )
+        legacy_candidates = list(csv.DictReader(csv_file))
 
-    assert len(tree_result.candidates) == len(
-        legacy_candidates
-    )
+    assert len(tree_result.candidates) == len(legacy_candidates)
 
     integer_fields = [
         "node",
@@ -159,9 +130,7 @@ def test_tos_autodual_matches_legacy_outputs() -> None:
         strict=True,
     ):
         for field in integer_fields:
-            assert int(migrated[field]) == int(
-                legacy[field]
-            )
+            assert int(migrated[field]) == int(legacy[field])
 
         for field in float_fields:
             assert np.isclose(

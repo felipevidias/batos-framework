@@ -19,21 +19,12 @@ BASE = "synthetic_crop01"
 
 
 def test_background_rejection_matches_legacy() -> None:
-    original = read_grayscale_volume(
-        DATA_DIR / f"{BASE}_gray_8u.tif"
-    )
+    original = read_grayscale_volume(DATA_DIR / f"{BASE}_gray_8u.tif")
 
-    flattened = read_grayscale_volume(
-        REFERENCE_DIR
-        / f"{BASE}_flatten_lambda15p0_8u.tif"
-    )
+    flattened = read_grayscale_volume(REFERENCE_DIR / f"{BASE}_flatten_lambda15p0_8u.tif")
 
     seed = read_grayscale_volume(
-        TOS_REFERENCE
-        / (
-            f"{BASE}_flatten_lambda15p0_8u_"
-            "tosconop_autodual_seed_raw.tif"
-        )
+        TOS_REFERENCE / (f"{BASE}_flatten_lambda15p0_8u_tosconop_autodual_seed_raw.tif")
     )
 
     result = reject_external_background(
@@ -57,29 +48,20 @@ def test_background_rejection_matches_legacy() -> None:
         ),
     )
 
-    legacy_dark = read_grayscale_volume(
-        BACKGROUND_REFERENCE
-        / f"{BASE}_dark_mask.tif"
-    )
+    legacy_dark = read_grayscale_volume(BACKGROUND_REFERENCE / f"{BASE}_dark_mask.tif")
 
     legacy_external = read_grayscale_volume(
-        BACKGROUND_REFERENCE
-        / f"{BASE}_external_dark_background.tif"
+        BACKGROUND_REFERENCE / f"{BASE}_external_dark_background.tif"
     )
 
     legacy_internal = read_grayscale_volume(
-        BACKGROUND_REFERENCE
-        / f"{BASE}_internal_dark_candidates.tif"
+        BACKGROUND_REFERENCE / f"{BASE}_internal_dark_candidates.tif"
     )
 
-    legacy_seed = read_grayscale_volume(
-        BACKGROUND_REFERENCE
-        / f"{BASE}_bgreject_seed_raw.tif"
-    )
+    legacy_seed = read_grayscale_volume(BACKGROUND_REFERENCE / f"{BASE}_bgreject_seed_raw.tif")
 
     legacy_centroids = read_grayscale_volume(
-        BACKGROUND_REFERENCE
-        / f"{BASE}_bgreject_seed_centroids.tif"
+        BACKGROUND_REFERENCE / f"{BASE}_bgreject_seed_centroids.tif"
     )
 
     assert np.array_equal(

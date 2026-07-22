@@ -15,14 +15,10 @@ REFERENCE_DIR = TEST_DIR / "reference"
 
 
 def test_distance_watershed_matches_legacy() -> None:
-    image = read_grayscale_volume(
-        DATA_DIR / "synthetic_crop01_gray_8u.tif"
-    )
+    image = read_grayscale_volume(DATA_DIR / "synthetic_crop01_gray_8u.tif")
 
     markers = read_grayscale_volume(
-        REFERENCE_DIR
-        / "markers"
-        / "synthetic_crop01_batos_marker_components_raw.tif"
+        REFERENCE_DIR / "markers" / "synthetic_crop01_batos_marker_components_raw.tif"
     )
 
     result = distance_watershed(
@@ -39,22 +35,14 @@ def test_distance_watershed_matches_legacy() -> None:
         ),
     )
 
-    legacy_labels = read_grayscale_volume(
-        REFERENCE_DIR
-        / "watershed"
-        / "batos_distance_labels.tif"
-    )
+    legacy_labels = read_grayscale_volume(REFERENCE_DIR / "watershed" / "batos_distance_labels.tif")
 
     legacy_foreground = read_grayscale_volume(
-        REFERENCE_DIR
-        / "watershed"
-        / "batos_distance_foreground_mask.tif"
+        REFERENCE_DIR / "watershed" / "batos_distance_foreground_mask.tif"
     )
 
     legacy_markers = read_grayscale_volume(
-        REFERENCE_DIR
-        / "watershed"
-        / "batos_distance_markers_inside_fg.tif"
+        REFERENCE_DIR / "watershed" / "batos_distance_markers_inside_fg.tif"
     )
 
     assert np.array_equal(
