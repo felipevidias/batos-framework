@@ -11,7 +11,6 @@ from batos.evaluation.instances import (
 )
 from batos.io import read_grayscale_volume
 
-
 METRIC_FIELDS = (
     "method",
     "threshold",
@@ -112,12 +111,8 @@ def run_instance_evaluation(
     verbose: bool = False,
 ) -> EvaluationPipelineResult:
     """Evaluate two label volumes and write metrics and matches."""
-    ground_truth_path = Path(
-        ground_truth_path
-    )
-    prediction_path = Path(
-        prediction_path
-    )
+    ground_truth_path = Path(ground_truth_path)
+    prediction_path = Path(prediction_path)
     output_dir = Path(output_dir)
 
     output_dir.mkdir(
@@ -125,13 +120,9 @@ def run_instance_evaluation(
         exist_ok=True,
     )
 
-    ground_truth = read_grayscale_volume(
-        ground_truth_path
-    )
+    ground_truth = read_grayscale_volume(ground_truth_path)
 
-    prediction = read_grayscale_volume(
-        prediction_path
-    )
+    prediction = read_grayscale_volume(prediction_path)
 
     evaluation = evaluate_instances(
         ground_truth=ground_truth,
@@ -140,15 +131,9 @@ def run_instance_evaluation(
         method_name=method_name,
     )
 
-    metrics_path = (
-        output_dir
-        / f"{method_name}_instance_metrics.csv"
-    )
+    metrics_path = output_dir / f"{method_name}_instance_metrics.csv"
 
-    matches_path = (
-        output_dir
-        / f"{method_name}_matches.csv"
-    )
+    matches_path = output_dir / f"{method_name}_matches.csv"
 
     write_instance_metrics(
         metrics_path,

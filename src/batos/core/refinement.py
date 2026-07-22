@@ -1,7 +1,9 @@
 from __future__ import annotations
+
+import importlib
 from dataclasses import dataclass
 from typing import Any
-import importlib
+
 
 @dataclass(slots=True)
 class AdaptiveRefinementConfig:
@@ -9,7 +11,10 @@ class AdaptiveRefinementConfig:
     automatic: bool = True
     conservative: bool = True
 
-def refine_instances(labels: Any, image: Any, *, config: AdaptiveRefinementConfig | None = None, **kwargs: Any) -> Any:
+
+def refine_instances(
+    labels: Any, image: Any, *, config: AdaptiveRefinementConfig | None = None, **kwargs: Any
+) -> Any:
     config = config or AdaptiveRefinementConfig()
     if not config.enabled:
         return labels

@@ -1,14 +1,13 @@
 """Local watershed splitting of potentially merged 3D instances."""
 
-from dataclasses import asdict, dataclass
 import math
+from dataclasses import asdict, dataclass
 from typing import Literal
 
 import numpy as np
 from scipy import ndimage as ndi
 from skimage.feature import peak_local_max
 from skimage.segmentation import watershed
-
 
 OverflowPolicy = Literal["skip", "topk"]
 
@@ -169,12 +168,7 @@ def estimate_auto_split_parameters(
     if sizes.size == 0:
         raise ValueError("No positive labels found for automatic estimation")
 
-    if not (
-        0.0
-        <= config.trim_low_percentile
-        < config.trim_high_percentile
-        <= 100.0
-    ):
+    if not (0.0 <= config.trim_low_percentile < config.trim_high_percentile <= 100.0):
         raise ValueError("Invalid robust-trimming percentile interval")
 
     low, high = np.percentile(
@@ -193,21 +187,15 @@ def estimate_auto_split_parameters(
     volume_median = float(np.median(clean))
     volume_q25 = float(np.percentile(clean, 25))
     volume_q75 = float(np.percentile(clean, 75))
-    equivalent_radius = float(
-        (3.0 * volume_median / (4.0 * math.pi)) ** (1.0 / 3.0)
-    )
+    equivalent_radius = float((3.0 * volume_median / (4.0 * math.pi)) ** (1.0 / 3.0))
 
     return AutoSplitParameters(
         grain_volume_median=volume_median,
         grain_volume_q25=volume_q25,
         grain_volume_q75=volume_q75,
         equivalent_radius=equivalent_radius,
-        merge_min_volume=int(
-            round(config.merge_volume_factor * volume_median)
-        ),
-        min_split_part_size=int(
-            round(config.minimum_part_factor * volume_median)
-        ),
+        merge_min_volume=int(round(config.merge_volume_factor * volume_median)),
+        min_split_part_size=int(round(config.minimum_part_factor * volume_median)),
         peak_min_distance=int(
             max(
                 config.minimum_peak_distance,
@@ -277,11 +265,7 @@ def _peak_cap_for_label(
     if config.grain_volume_median is None:
         return config.max_peaks
 
-    expected_parts = int(
-        math.ceil(
-            label_size / max(config.grain_volume_median, 1.0)
-        )
-    )
+    expected_parts = int(math.ceil(label_size / max(config.grain_volume_median, 1.0)))
 
     return int(
         min(

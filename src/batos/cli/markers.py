@@ -9,10 +9,7 @@ from batos.markers.refinement_pipeline import run_marker_refinement
 def build_parser() -> argparse.ArgumentParser:
     """Create the marker-refinement argument parser."""
     parser = argparse.ArgumentParser(
-        description=(
-            "Convert internal-dark components into refined "
-            "BA-TOS markers."
-        )
+        description=("Convert internal-dark components into refined BA-TOS markers.")
     )
 
     parser.add_argument("original")

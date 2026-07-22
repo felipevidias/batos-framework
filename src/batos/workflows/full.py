@@ -1,9 +1,10 @@
 """End-to-end BA-TOS segmentation workflow driven by YAML configuration."""
 
-from dataclasses import dataclass, replace
 import json
+from collections.abc import Mapping
+from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any
 
 import yaml
 
@@ -78,10 +79,7 @@ def _json_ready(value: Any) -> Any:
         return str(value)
 
     if isinstance(value, dict):
-        return {
-            str(key): _json_ready(item)
-            for key, item in value.items()
-        }
+        return {str(key): _json_ready(item) for key, item in value.items()}
 
     if isinstance(value, (list, tuple)):
         return [_json_ready(item) for item in value]
@@ -121,11 +119,7 @@ def _auto_config_from_section(
         "overflow_policy",
     }
 
-    overrides = {
-        key: value
-        for key, value in section.items()
-        if key in field_names
-    }
+    overrides = {key: value for key, value in section.items() if key in field_names}
 
     return replace(config, **overrides)
 
@@ -142,11 +136,7 @@ def run_full_pipeline(
 
     image_path = Path(str(input_section["image"]))
     ground_truth_value = input_section.get("ground_truth")
-    ground_truth_path = (
-        Path(str(ground_truth_value))
-        if ground_truth_value
-        else None
-    )
+    ground_truth_path = Path(str(ground_truth_value)) if ground_truth_value else None
 
     output_dir = Path(str(config.get("output_dir", "runs/batos-full")))
     prefix = str(config.get("prefix", image_path.stem))
@@ -162,12 +152,8 @@ def run_full_pipeline(
     )
 
     tos_section = _section(config, "tos")
-    autodual_config = AutodualConfig(
-        **dict(tos_section.get("autodual", {}))
-    )
-    cleanup_config = SeedCleanupConfig(
-        **dict(tos_section.get("cleanup", {}))
-    )
+    autodual_config = AutodualConfig(**dict(tos_section.get("autodual", {})))
+    cleanup_config = SeedCleanupConfig(**dict(tos_section.get("cleanup", {})))
 
     tos_result = extract_tos_seed(
         input_path=preprocessing_result.flattened_path,
@@ -178,9 +164,7 @@ def run_full_pipeline(
         verbose=verbose,
     )
 
-    background_config = BackgroundRejectionConfig(
-        **_section(config, "background")
-    )
+    background_config = BackgroundRejectionConfig(**_section(config, "background"))
     background_result = run_background_rejection(
         original_path=preprocessing_result.original_path,
         flattened_path=preprocessing_result.flattened_path,
@@ -191,9 +175,7 @@ def run_full_pipeline(
         verbose=verbose,
     )
 
-    marker_config = MarkerRefinementConfig(
-        **_section(config, "markers")
-    )
+    marker_config = MarkerRefinementConfig(**_section(config, "markers"))
     marker_result = run_marker_refinement(
         original_path=preprocessing_result.original_path,
         flattened_path=preprocessing_result.flattened_path,
@@ -204,9 +186,7 @@ def run_full_pipeline(
         verbose=verbose,
     )
 
-    watershed_config = DistanceWatershedConfig(
-        **_section(config, "watershed")
-    )
+    watershed_config = DistanceWatershedConfig(**_section(config, "watershed"))
     watershed_result = run_distance_watershed(
         image_path=preprocessing_result.original_path,
         markers_path=marker_result.component_seed_path,
@@ -247,9 +227,7 @@ def run_full_pipeline(
                     500,
                 )
             ),
-            connectivity=int(
-                local_split_section.get("disconnected_connectivity", 1)
-            ),
+            connectivity=int(local_split_section.get("disconnected_connectivity", 1)),
             verbose=verbose,
         )
         final_labels_path = disconnected_result.labels_path
@@ -262,9 +240,7 @@ def run_full_pipeline(
         mode = str(local_split_section.get("mode", "auto")).lower()
 
         if mode == "manual":
-            parameter_section = dict(
-                local_split_section.get("parameters", {})
-            )
+            parameter_section = dict(local_split_section.get("parameters", {}))
             split_result = run_local_split(
                 labels_path=final_labels_path,
                 output_dir=output_dir / "07_local_split",
@@ -285,18 +261,12 @@ def run_full_pipeline(
                 labels_path=final_labels_path,
                 output_dir=output_dir / "07_disconnected",
                 prefix=prefix,
-                minimum_component_size=int(
-                    local_split_section.get("minimum_component_size", 500)
-                ),
-                connectivity=int(
-                    local_split_section.get("connectivity", 1)
-                ),
+                minimum_component_size=int(local_split_section.get("minimum_component_size", 500)),
+                connectivity=int(local_split_section.get("connectivity", 1)),
                 verbose=verbose,
             )
         else:
-            raise ValueError(
-                "local_split.mode must be manual, auto or disconnected"
-            )
+            raise ValueError("local_split.mode must be manual, auto or disconnected")
 
         final_labels_path = split_result.labels_path
         postprocessing_manifest["local_split"] = {
@@ -320,9 +290,7 @@ def run_full_pipeline(
 
     if evaluation_enabled:
         if ground_truth_path is None:
-            raise ValueError(
-                "input.ground_truth is required when evaluation is enabled"
-            )
+            raise ValueError("input.ground_truth is required when evaluation is enabled")
 
         thresholds_value = evaluation_section.get("thresholds", [0.50])
         thresholds = tuple(float(value) for value in thresholds_value)
@@ -338,12 +306,8 @@ def run_full_pipeline(
                 )
             ),
             config=InstanceEvaluationConfig(
-                minimum_gt_area=int(
-                    evaluation_section.get("minimum_gt_area", 1_000)
-                ),
-                ignore_gt_border=bool(
-                    evaluation_section.get("ignore_gt_border", False)
-                ),
+                minimum_gt_area=int(evaluation_section.get("minimum_gt_area", 1_000)),
+                ignore_gt_border=bool(evaluation_section.get("ignore_gt_border", False)),
                 thresholds=thresholds,
             ),
             verbose=verbose,
@@ -354,10 +318,7 @@ def run_full_pipeline(
         evaluation_manifest = {
             "metrics_path": metrics_path,
             "matches_path": matches_path,
-            "metrics": [
-                metric.to_row()
-                for metric in evaluation_result.evaluation.metrics
-            ],
+            "metrics": [metric.to_row() for metric in evaluation_result.evaluation.metrics],
         }
 
     manifest: dict[str, Any] = {

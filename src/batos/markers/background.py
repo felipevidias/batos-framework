@@ -84,27 +84,17 @@ def otsu_uint8(volume: np.ndarray) -> int:
 
     probabilities = histogram / total
     cumulative_probability = np.cumsum(probabilities)
-    cumulative_mean = np.cumsum(
-        probabilities * np.arange(256)
-    )
+    cumulative_mean = np.cumsum(probabilities * np.arange(256))
 
     total_mean = cumulative_mean[-1]
 
-    denominator = (
-        cumulative_probability
-        * (1.0 - cumulative_probability)
-    )
+    denominator = cumulative_probability * (1.0 - cumulative_probability)
 
     denominator[denominator <= 1e-12] = np.nan
 
     between_class_variance = (
-        (
-            total_mean * cumulative_probability
-            - cumulative_mean
-        )
-        ** 2
-        / denominator
-    )
+        total_mean * cumulative_probability - cumulative_mean
+    ) ** 2 / denominator
 
     return int(np.nanargmax(between_class_variance))
 
@@ -114,10 +104,7 @@ def choose_dark_threshold(
     config: BackgroundRejectionConfig,
 ) -> tuple[int, int, float]:
     """Choose the threshold used to identify dark regions."""
-    if (
-        config.dark_threshold is not None
-        and config.dark_threshold >= 0
-    ):
+    if config.dark_threshold is not None and config.dark_threshold >= 0:
         threshold = int(config.dark_threshold)
         otsu = otsu_uint8(flattened_uint8)
 
@@ -214,11 +201,7 @@ def sphere_offsets(radius: int) -> list[tuple[int, int, int]]:
     for delta_z in range(-radius, radius + 1):
         for delta_y in range(-radius, radius + 1):
             for delta_x in range(-radius, radius + 1):
-                distance_squared = (
-                    delta_z * delta_z
-                    + delta_y * delta_y
-                    + delta_x * delta_x
-                )
+                distance_squared = delta_z * delta_z + delta_y * delta_y + delta_x * delta_x
 
                 if distance_squared <= radius_squared:
                     offsets.append(
@@ -251,16 +234,9 @@ def ring_offsets_2d(
             -outer_radius,
             outer_radius + 1,
         ):
-            distance_squared = (
-                delta_x * delta_x
-                + delta_y * delta_y
-            )
+            distance_squared = delta_x * delta_x + delta_y * delta_y
 
-            if (
-                inner_squared
-                < distance_squared
-                <= outer_squared
-            ):
+            if inner_squared < distance_squared <= outer_squared:
                 offsets.append((delta_y, delta_x))
 
     return offsets
@@ -282,11 +258,7 @@ def sample_sphere(
         sample_y = y + delta_y
         sample_x = x + delta_x
 
-        if (
-            0 <= sample_z < depth
-            and 0 <= sample_y < height
-            and 0 <= sample_x < width
-        ):
+        if 0 <= sample_z < depth and 0 <= sample_y < height and 0 <= sample_x < width:
             values.append(
                 volume[
                     sample_z,
@@ -317,10 +289,7 @@ def sample_ring_2d(
         sample_y = y + delta_y
         sample_x = x + delta_x
 
-        if (
-            0 <= sample_y < height
-            and 0 <= sample_x < width
-        ):
+        if 0 <= sample_y < height and 0 <= sample_x < width:
             values.append(
                 plane[
                     sample_y,
@@ -356,11 +325,7 @@ def find_near_internal(
                 sample_y = y + delta_y
                 sample_x = x + delta_x
 
-                if not (
-                    0 <= sample_z < depth
-                    and 0 <= sample_y < height
-                    and 0 <= sample_x < width
-                ):
+                if not (0 <= sample_z < depth and 0 <= sample_y < height and 0 <= sample_x < width):
                     continue
 
                 if not internal_dark[
@@ -370,20 +335,10 @@ def find_near_internal(
                 ]:
                     continue
 
-                distance_squared = (
-                    delta_z * delta_z
-                    + delta_y * delta_y
-                    + delta_x * delta_x
-                )
+                distance_squared = delta_z * delta_z + delta_y * delta_y + delta_x * delta_x
 
-                if (
-                    best_distance_squared is None
-                    or distance_squared
-                    < best_distance_squared
-                ):
-                    best_distance_squared = (
-                        distance_squared
-                    )
+                if best_distance_squared is None or distance_squared < best_distance_squared:
+                    best_distance_squared = distance_squared
 
     if best_distance_squared is None:
         return False, float("inf")
@@ -410,9 +365,7 @@ def non_maximum_suppression(
 
     accepted: list[BackgroundCandidate] = []
     rejected = 0
-    minimum_distance_squared = (
-        float(minimum_distance) ** 2
-    )
+    minimum_distance_squared = float(minimum_distance) ** 2
 
     for candidate in ordered:
         position = np.asarray(
@@ -436,15 +389,7 @@ def non_maximum_suppression(
                 dtype=np.float64,
             )
 
-            distance_squared = float(
-                np.sum(
-                    (
-                        position
-                        - accepted_position
-                    )
-                    ** 2
-                )
-            )
+            distance_squared = float(np.sum((position - accepted_position) ** 2))
 
             if distance_squared < minimum_distance_squared:
                 keep = False
@@ -473,28 +418,20 @@ def reject_external_background(
         raise ValueError("Original volume must be three-dimensional")
 
     if flattened_uint8.shape != original_uint8.shape:
-        raise ValueError(
-            "Original and flattened volumes must have equal shapes"
-        )
+        raise ValueError("Original and flattened volumes must have equal shapes")
 
     if seed.shape != flattened_uint8.shape:
-        raise ValueError(
-            "Seed and flattened volumes must have equal shapes"
-        )
+        raise ValueError("Seed and flattened volumes must have equal shapes")
 
-    dark_threshold, otsu, percentile = (
-        choose_dark_threshold(
-            flattened_uint8,
-            config,
-        )
+    dark_threshold, otsu, percentile = choose_dark_threshold(
+        flattened_uint8,
+        config,
     )
 
-    dark_mask, external_dark, internal_dark = (
-        compute_external_dark(
-            flattened_uint8,
-            dark_threshold,
-            connectivity=config.dark_connectivity,
-        )
+    dark_mask, external_dark, internal_dark = compute_external_dark(
+        flattened_uint8,
+        dark_threshold,
+        connectivity=config.dark_connectivity,
     )
 
     structure = ndi.generate_binary_structure(3, 1)
@@ -506,9 +443,7 @@ def reject_external_background(
 
     component_slices = ndi.find_objects(seed_labels)
 
-    center_offsets = sphere_offsets(
-        config.center_radius
-    )
+    center_offsets = sphere_offsets(config.center_radius)
 
     ring_offsets = ring_offsets_2d(
         config.ring_inner,
@@ -536,31 +471,19 @@ def reject_external_background(
         if component_slice is None:
             continue
 
-        component_mask = (
-            seed_labels[component_slice]
-            == seed_component
-        )
+        component_mask = seed_labels[component_slice] == seed_component
 
         area = int(component_mask.sum())
 
-        if (
-            area < config.seed_area_min
-            or area > config.seed_area_max
-        ):
+        if area < config.seed_area_min or area > config.seed_area_max:
             rejected["seed_area"] += 1
             continue
 
-        external_overlap = float(
-            (
-                component_mask
-                & external_dark[component_slice]
-            ).sum()
-        ) / max(1, area)
+        external_overlap = float((component_mask & external_dark[component_slice]).sum()) / max(
+            1, area
+        )
 
-        if (
-            external_overlap
-            > config.max_external_overlap
-        ):
+        if external_overlap > config.max_external_overlap:
             rejected["external_background"] += 1
 
             report_rows.append(
@@ -580,12 +503,9 @@ def reject_external_background(
             )
             continue
 
-        internal_overlap = float(
-            (
-                component_mask
-                & internal_dark[component_slice]
-            ).sum()
-        ) / max(1, area)
+        internal_overlap = float((component_mask & internal_dark[component_slice]).sum()) / max(
+            1, area
+        )
 
         coordinates = np.argwhere(component_mask)
 
@@ -597,36 +517,21 @@ def reject_external_background(
             ]
         )
 
-        centroid = np.rint(
-            coordinates.mean(axis=0)
-            + slice_origin
-        ).astype(int)
+        centroid = np.rint(coordinates.mean(axis=0) + slice_origin).astype(int)
 
-        centroid_z = int(
-            np.clip(centroid[0], 0, depth - 1)
-        )
-        centroid_y = int(
-            np.clip(centroid[1], 0, height - 1)
-        )
-        centroid_x = int(
-            np.clip(centroid[2], 0, width - 1)
-        )
+        centroid_z = int(np.clip(centroid[0], 0, depth - 1))
+        centroid_y = int(np.clip(centroid[1], 0, height - 1))
+        centroid_x = int(np.clip(centroid[2], 0, width - 1))
 
-        near_internal, internal_distance = (
-            find_near_internal(
-                internal_dark,
-                centroid_z,
-                centroid_y,
-                centroid_x,
-                config.internal_search_radius,
-            )
+        near_internal, internal_distance = find_near_internal(
+            internal_dark,
+            centroid_z,
+            centroid_y,
+            centroid_x,
+            config.internal_search_radius,
         )
 
-        if (
-            internal_overlap
-            < config.min_internal_overlap
-            and not near_internal
-        ):
+        if internal_overlap < config.min_internal_overlap and not near_internal:
             rejected["not_internal_dark"] += 1
 
             report_rows.append(
@@ -670,25 +575,13 @@ def reject_external_background(
             ring_offsets,
         )
 
-        center_mean = (
-            float(center_values.mean())
-            if center_values.size
-            else 255.0
-        )
+        center_mean = float(center_values.mean()) if center_values.size else 255.0
 
-        ring_mean = (
-            float(ring_values.mean())
-            if ring_values.size
-            else 0.0
-        )
+        ring_mean = float(ring_values.mean()) if ring_values.size else 0.0
 
         ring_contrast = ring_mean - center_mean
 
-        ring_external_coverage = (
-            float(ring_external.mean())
-            if ring_external.size
-            else 1.0
-        )
+        ring_external_coverage = float(ring_external.mean()) if ring_external.size else 1.0
 
         if center_mean > config.center_dark_max:
             rejected["center_not_dark"] += 1
@@ -698,10 +591,7 @@ def reject_external_background(
             rejected["low_ring_contrast"] += 1
             continue
 
-        if (
-            ring_external_coverage
-            > config.max_ring_external_coverage
-        ):
+        if ring_external_coverage > config.max_ring_external_coverage:
             rejected["ring_too_external"] += 1
             continue
 
@@ -719,17 +609,13 @@ def reject_external_background(
                 center_mean=center_mean,
                 ring_mean=ring_mean,
                 ring_contrast=ring_contrast,
-                ring_external_coverage=(
-                    ring_external_coverage
-                ),
+                ring_external_coverage=(ring_external_coverage),
             )
         )
 
-    kept_candidates, rejected_by_nms = (
-        non_maximum_suppression(
-            candidates,
-            config.nms_min_distance,
-        )
+    kept_candidates, rejected_by_nms = non_maximum_suppression(
+        candidates,
+        config.nms_min_distance,
     )
 
     output_seed = np.zeros(
@@ -746,13 +632,9 @@ def reject_external_background(
         kept_candidates,
         start=1,
     ):
-        output_region = output_seed[
-            candidate.component_slice
-        ]
+        output_region = output_seed[candidate.component_slice]
 
-        output_region[
-            candidate.component_mask
-        ] = 255
+        output_region[candidate.component_mask] = 255
 
         centroids[
             candidate.z,
@@ -783,33 +665,19 @@ def reject_external_background(
         "dark_voxels": int(dark_mask.sum()),
         "external_dark_voxels": int(external_dark.sum()),
         "internal_dark_voxels": int(internal_dark.sum()),
-        "raw_seed_components": int(
-            number_seed_components
-        ),
-        "candidates_before_nms": int(
-            len(candidates)
-        ),
-        "rejected_by_nms": int(
-            rejected_by_nms
-        ),
-        "kept_candidates": int(
-            len(kept_candidates)
-        ),
+        "raw_seed_components": int(number_seed_components),
+        "candidates_before_nms": int(len(candidates)),
+        "rejected_by_nms": int(rejected_by_nms),
+        "kept_candidates": int(len(kept_candidates)),
     }
 
     for reason, count in rejected.items():
         statistics[f"rejected_{reason}"] = int(count)
 
     return BackgroundRejectionResult(
-        dark_mask=(
-            dark_mask.astype(np.uint8) * 255
-        ),
-        external_dark=(
-            external_dark.astype(np.uint8) * 255
-        ),
-        internal_dark=(
-            internal_dark.astype(np.uint8) * 255
-        ),
+        dark_mask=(dark_mask.astype(np.uint8) * 255),
+        external_dark=(external_dark.astype(np.uint8) * 255),
+        internal_dark=(internal_dark.astype(np.uint8) * 255),
         seed=output_seed,
         centroids=centroids,
         candidates=kept_candidates,

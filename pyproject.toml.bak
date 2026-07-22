@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "batos-framework"
+version = "1.0.0a1"
+description = "Framework for boundary-aware 3D grain instance segmentation"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    { name = "Felipe Vilhena Dias" }
+]
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "scikit-image>=0.25",
+    "tifffile>=2025.1",
+    "higra>=0.6.13",
+    "pandas>=2.2",
+    "matplotlib>=3.9",
+    "pyyaml>=6.0",
+    "psutil>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "ruff>=0.9",
+]
+
+[project.scripts]
+batos = "batos.cli.main:main"
+batos-preprocess = "batos.cli.preprocess:main"
+batos-tos-seed = "batos.cli.tos_seed:main"
+batos-background = "batos.cli.background:main"
+batos-markers = "batos.cli.markers:main"
+batos-evaluate = "batos.cli.evaluate:main"
+
+batos-local-split = "batos.cli.local_split:main"
+batos-local-split-auto = "batos.cli.local_split_auto:main"
+batos-split-disconnected = "batos.cli.split_disconnected:main"
+batos-segment = "batos.cli.segment:main"
+batos-benchmark-manifest = "batos.cli.benchmark_manifest:main"
+batos-preset = "batos.cli.preset:main"
+batos-ablation = "batos.cli.ablation:main"
+batos-sensitivity = "batos.cli.sensitivity:main"
+batos-structural-errors = "batos.cli.structural_errors:main"
+batos-confidence = "batos.cli.confidence:main"
+batos-compare-methods = "batos.cli.compare_methods:main"
+batos-analyze-run = "batos.cli.analyze_run:main"
+batos-profile-workflow = "batos.cli.profile_workflow:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+extend-exclude = ["legacy", "references/legacy"]
+line-length = 100
+target-version = "py312"

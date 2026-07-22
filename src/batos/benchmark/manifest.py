@@ -1,7 +1,7 @@
 """Batch benchmark runner for BA-TOS postprocessing variants."""
 
-from dataclasses import dataclass
 import json
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
@@ -22,7 +22,6 @@ from batos.postprocessing.local_split import (
     split_large_labels,
     split_large_labels_auto,
 )
-
 
 BenchmarkMode = Literal["manual", "auto", "disconnected"]
 
@@ -59,30 +58,18 @@ def _valid_manifest_rows(
                 break
 
         if method_column is not None:
-            valid = valid[
-                valid[method_column].astype(str) == method_filter
-            ]
+            valid = valid[valid[method_column].astype(str) == method_filter]
 
     for flag in ("gt_found", "pred_found"):
         if flag in valid.columns:
-            flag_values = (
-                valid[flag]
-                .astype(str)
-                .str.strip()
-                .str.lower()
-            )
-            valid = valid[
-                flag_values.isin(("1", "1.0", "true", "yes"))
-            ]
+            flag_values = valid[flag].astype(str).str.strip().str.lower()
+            valid = valid[flag_values.isin(("1", "1.0", "true", "yes"))]
 
     required = {"gt", "pred"}
 
     if not required.issubset(valid.columns):
         missing = sorted(required - set(valid.columns))
-        raise ValueError(
-            "Manifest is missing required columns: "
-            + ", ".join(missing)
-        )
+        raise ValueError("Manifest is missing required columns: " + ", ".join(missing))
 
     return valid.reset_index(drop=True)
 
@@ -157,14 +144,9 @@ def run_manifest_benchmark(
             statistics_payload = disconnected_result.statistics.to_dict()
             method_name = "BA-TOS-SPLIT-DISCONNECTED"
         else:
-            raise ValueError(
-                "mode must be manual, auto or disconnected"
-            )
+            raise ValueError("mode must be manual, auto or disconnected")
 
-        output_labels_path = (
-            crop_output
-            / f"{scan}_{crop_id}_{mode}_labels.tif"
-        )
+        output_labels_path = crop_output / f"{scan}_{crop_id}_{mode}_labels.tif"
 
         write_volume(
             output_labels_path,
@@ -205,11 +187,7 @@ def run_manifest_benchmark(
             "processed_pred": str(output_labels_path),
             "mode": mode,
             "statistics": str(statistics_path),
-            "parameters": (
-                str(parameters_path)
-                if parameters_path is not None
-                else ""
-            ),
+            "parameters": (str(parameters_path) if parameters_path is not None else ""),
             **statistics_payload,
         }
 
@@ -229,10 +207,7 @@ def run_manifest_benchmark(
             )
 
         if verbose:
-            print(
-                f"[{method_name}] {scan}/{crop_id}: "
-                f"{statistics_payload}"
-            )
+            print(f"[{method_name}] {scan}/{crop_id}: {statistics_payload}")
 
     processed_dataframe = pd.DataFrame(processed_rows)
     metrics_dataframe = pd.DataFrame(metric_rows)
@@ -262,13 +237,7 @@ def run_manifest_benchmark(
                     "mean_precision": subset["precision"].astype(float).mean(),
                     "mean_recall": subset["recall"].astype(float).mean(),
                     "mean_f1": subset["f1"].astype(float).mean(),
-                    "mean_overseg": (
-                        subset[
-                            "overseg_ratio_pred_eval_gt"
-                        ]
-                        .astype(float)
-                        .mean()
-                    ),
+                    "mean_overseg": (subset["overseg_ratio_pred_eval_gt"].astype(float).mean()),
                     "total_tp": int(subset["tp"].astype(int).sum()),
                     "total_fp": int(subset["fp"].astype(int).sum()),
                     "total_fn": int(subset["fn"].astype(int).sum()),
@@ -280,11 +249,7 @@ def run_manifest_benchmark(
     by_threshold.to_csv(by_threshold_path, index=False)
 
     final_row: dict[str, object] = {
-        "method": (
-            summary_rows[0]["method"]
-            if summary_rows
-            else mode
-        ),
+        "method": (summary_rows[0]["method"] if summary_rows else mode),
         "n_crops": int(len(processed_dataframe)),
     }
 

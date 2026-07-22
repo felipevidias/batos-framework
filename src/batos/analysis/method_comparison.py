@@ -28,9 +28,7 @@ class MethodComparisonResult:
 
 
 def _truthy(series: pd.Series) -> pd.Series:
-    return series.astype(str).str.strip().str.lower().isin(
-        ("1", "1.0", "true", "yes", "y")
-    )
+    return series.astype(str).str.strip().str.lower().isin(("1", "1.0", "true", "yes", "y"))
 
 
 def _prepare_manifest(dataframe: pd.DataFrame) -> pd.DataFrame:
@@ -38,9 +36,7 @@ def _prepare_manifest(dataframe: pd.DataFrame) -> pd.DataFrame:
     missing = required - set(dataframe.columns)
 
     if missing:
-        raise ValueError(
-            "Method manifest is missing columns: " + ", ".join(sorted(missing))
-        )
+        raise ValueError("Method manifest is missing columns: " + ", ".join(sorted(missing)))
 
     output = dataframe.copy()
 
@@ -57,9 +53,7 @@ def _prepare_manifest(dataframe: pd.DataFrame) -> pd.DataFrame:
     if "crop_id" not in output.columns:
         output["crop_id"] = [f"row{index:03d}" for index in range(len(output))]
 
-    output["case_id"] = (
-        output["scan"].astype(str) + "/" + output["crop_id"].astype(str)
-    )
+    output["case_id"] = output["scan"].astype(str) + "/" + output["crop_id"].astype(str)
     return output.reset_index(drop=True)
 
 
@@ -109,10 +103,7 @@ def _pairwise_tests(
             if paired.empty:
                 continue
 
-            differences = (
-                paired[method].astype(float)
-                - paired[reference_method].astype(float)
-            )
+            differences = paired[method].astype(float) - paired[reference_method].astype(float)
 
             for case_id, difference in differences.items():
                 pairwise_rows.append(
@@ -248,8 +239,7 @@ def run_method_comparison(
             micro_precision = total_tp / max(1, total_tp + total_fp)
             micro_recall = total_tp / max(1, total_tp + total_fn)
             micro_f1 = (
-                2 * micro_precision * micro_recall
-                / max(1e-12, micro_precision + micro_recall)
+                2 * micro_precision * micro_recall / max(1e-12, micro_precision + micro_recall)
             )
             summary_rows.append(
                 {
@@ -259,9 +249,7 @@ def run_method_comparison(
                     "macro_precision": float(subset["precision"].mean()),
                     "macro_recall": float(subset["recall"].mean()),
                     "macro_f1": float(subset["f1"].mean()),
-                    "macro_f1_std": float(subset["f1"].std(ddof=1))
-                    if len(subset) > 1
-                    else 0.0,
+                    "macro_f1_std": float(subset["f1"].std(ddof=1)) if len(subset) > 1 else 0.0,
                     "micro_precision": micro_precision,
                     "micro_recall": micro_recall,
                     "micro_f1": micro_f1,

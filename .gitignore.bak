@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# macOS
+.DS_Store
+
+# VSCode
+.vscode/
+
+# Dados
+datasets/
+outputs/
+results/
+cache/
+
+# Grandes arquivos
+*.tif
+*.tiff
+*.raw
+*.nii
+*.nii.gz
+*.h5
+*.npz
+*.npy
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+runs/
+# Local BA-TOS data and machine-specific configuration
+*.local.yaml
+*.local.csv
+data_external/
+runs_external/
+cache_external/
+*.before-unification

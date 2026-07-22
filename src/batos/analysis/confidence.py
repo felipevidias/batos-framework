@@ -132,14 +132,10 @@ def estimate_instance_confidence(
     structure = ndi.generate_binary_structure(3, 1)
     object_slices = ndi.find_objects(labels.astype(np.int64, copy=False))
 
-    for index, (label_id, volume) in enumerate(
-        zip(label_ids, volumes, strict=True)
-    ):
+    for index, (label_id, volume) in enumerate(zip(label_ids, volumes, strict=True)):
         object_index = int(label_id) - 1
         component_slice = (
-            object_slices[object_index]
-            if 0 <= object_index < len(object_slices)
-            else None
+            object_slices[object_index] if 0 <= object_index < len(object_slices) else None
         )
 
         if component_slice is None:
@@ -165,9 +161,7 @@ def estimate_instance_confidence(
         local_labels = labels[component_slice]
         local_mask = local_labels == label_id
         distance = ndi.distance_transform_edt(local_mask)
-        equivalent_radius = float(
-            (3.0 * float(volume) / (4.0 * np.pi)) ** (1.0 / 3.0)
-        )
+        equivalent_radius = float((3.0 * float(volume) / (4.0 * np.pi)) ** (1.0 / 3.0))
         peak_min_distance = max(
             config.minimum_peak_distance,
             int(round(config.peak_min_distance_factor * equivalent_radius)),
@@ -212,11 +206,7 @@ def estimate_instance_confidence(
             shell = dilated & ~expanded_mask
             shell_values = local_image[shell]
             interior_mean = float(interior_values.mean())
-            shell_mean = (
-                float(shell_values.mean())
-                if shell_values.size
-                else interior_mean
-            )
+            shell_mean = float(shell_values.mean()) if shell_values.size else interior_mean
             contrast = abs(interior_mean - shell_mean)
             contrast_score = float(
                 np.clip(
@@ -284,9 +274,7 @@ def estimate_instance_confidence(
         "minimum_confidence": float(confidences.min()),
         "maximum_confidence": float(confidences.max()),
         "high_confidence": sum(row["confidence_level"] == "high" for row in rows),
-        "medium_confidence": sum(
-            row["confidence_level"] == "medium" for row in rows
-        ),
+        "medium_confidence": sum(row["confidence_level"] == "medium" for row in rows),
         "low_confidence": sum(row["confidence_level"] == "low" for row in rows),
     }
 
@@ -322,10 +310,7 @@ def run_confidence_analysis(
     if verbose:
         print("[confidence]", asdict(config or ConfidenceConfig()))
         print(f"[confidence] instances = {result.summary['instances']}")
-        print(
-            "[confidence] mean = "
-            f"{float(result.summary['mean_confidence']):.4f}"
-        )
+        print(f"[confidence] mean = {float(result.summary['mean_confidence']):.4f}")
         print(f"[confidence] wrote = {output_dir}")
 
     return result

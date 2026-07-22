@@ -48,9 +48,7 @@ class InstanceMetric:
             "precision": self.precision,
             "recall": self.recall,
             "f1": self.f1,
-            "overseg_ratio_pred_eval_gt": (
-                self.oversegmentation_ratio
-            ),
+            "overseg_ratio_pred_eval_gt": (self.oversegmentation_ratio),
         }
 
 
@@ -134,10 +132,7 @@ def label_intersections(
     prediction: np.ndarray,
 ) -> dict[tuple[int, int], int]:
     """Count voxel intersections for GT/prediction label pairs."""
-    overlap_mask = (
-        (ground_truth > 0)
-        & (prediction > 0)
-    )
+    overlap_mask = (ground_truth > 0) & (prediction > 0)
 
     gt_overlap = ground_truth[overlap_mask]
     pred_overlap = prediction[overlap_mask]
@@ -147,10 +142,7 @@ def label_intersections(
 
     prediction_code_base = int(prediction.max()) + 1
 
-    codes = (
-        gt_overlap * prediction_code_base
-        + pred_overlap
-    )
+    codes = gt_overlap * prediction_code_base + pred_overlap
 
     unique_codes, counts = np.unique(
         codes,
@@ -190,14 +182,10 @@ def evaluate_instances(
     )
 
     if ground_truth.ndim != 3:
-        raise ValueError(
-            "Ground-truth labels must be three-dimensional"
-        )
+        raise ValueError("Ground-truth labels must be three-dimensional")
 
     if prediction.ndim != 3:
-        raise ValueError(
-            "Prediction labels must be three-dimensional"
-        )
+        raise ValueError("Prediction labels must be three-dimensional")
 
     if ground_truth.shape != prediction.shape:
         raise ValueError(
@@ -206,43 +194,27 @@ def evaluate_instances(
         )
 
     if config.minimum_gt_area < 0:
-        raise ValueError(
-            "minimum_gt_area cannot be negative"
-        )
+        raise ValueError("minimum_gt_area cannot be negative")
 
     if not config.thresholds:
-        raise ValueError(
-            "At least one IoU threshold is required"
-        )
+        raise ValueError("At least one IoU threshold is required")
 
     for threshold in config.thresholds:
         if not 0.0 <= threshold <= 1.0:
-            raise ValueError(
-                "IoU thresholds must be between zero and one"
-            )
+            raise ValueError("IoU thresholds must be between zero and one")
 
     gt_sizes = label_sizes(ground_truth)
     prediction_sizes = label_sizes(prediction)
 
-    ignored_border_ids = (
-        border_label_ids(ground_truth)
-        if config.ignore_gt_border
-        else set()
-    )
+    ignored_border_ids = border_label_ids(ground_truth) if config.ignore_gt_border else set()
 
     valid_gt_ids = {
         gt_id
         for gt_id, size in gt_sizes.items()
-        if (
-            size >= config.minimum_gt_area
-            and gt_id not in ignored_border_ids
-        )
+        if (size >= config.minimum_gt_area and gt_id not in ignored_border_ids)
     }
 
-    ignored_gt_ids = (
-        set(gt_sizes)
-        - valid_gt_ids
-    )
+    ignored_gt_ids = set(gt_sizes) - valid_gt_ids
 
     intersections = label_intersections(
         ground_truth,
@@ -254,9 +226,7 @@ def evaluate_instances(
         list[tuple[int, int]],
     ] = {}
 
-    for (gt_id, prediction_id), intersection in (
-        intersections.items()
-    ):
+    for (gt_id, prediction_id), intersection in intersections.items():
         overlaps_by_prediction.setdefault(
             prediction_id,
             [],
@@ -272,48 +242,28 @@ def evaluate_instances(
         )
 
         if not overlaps:
-            evaluated_prediction_ids.add(
-                prediction_id
-            )
+            evaluated_prediction_ids.add(prediction_id)
             continue
 
         valid_overlap = sum(
-            intersection
-            for gt_id, intersection in overlaps
-            if gt_id in valid_gt_ids
+            intersection for gt_id, intersection in overlaps if gt_id in valid_gt_ids
         )
 
         ignored_overlap = sum(
-            intersection
-            for gt_id, intersection in overlaps
-            if gt_id in ignored_gt_ids
+            intersection for gt_id, intersection in overlaps if gt_id in ignored_gt_ids
         )
 
         if ignored_overlap > valid_overlap:
-            ignored_prediction_ids.add(
-                prediction_id
-            )
+            ignored_prediction_ids.add(prediction_id)
         else:
-            evaluated_prediction_ids.add(
-                prediction_id
-            )
+            evaluated_prediction_ids.add(prediction_id)
 
     gt_ids = tuple(sorted(valid_gt_ids))
-    prediction_ids = tuple(
-        sorted(evaluated_prediction_ids)
-    )
+    prediction_ids = tuple(sorted(evaluated_prediction_ids))
 
-    gt_index = {
-        gt_id: index
-        for index, gt_id in enumerate(gt_ids)
-    }
+    gt_index = {gt_id: index for index, gt_id in enumerate(gt_ids)}
 
-    prediction_index = {
-        prediction_id: index
-        for index, prediction_id in enumerate(
-            prediction_ids
-        )
-    }
+    prediction_index = {prediction_id: index for index, prediction_id in enumerate(prediction_ids)}
 
     iou_matrix = np.zeros(
         (
@@ -327,23 +277,13 @@ def evaluate_instances(
         gt_id,
         prediction_id,
     ), intersection in intersections.items():
-        if (
-            gt_id not in valid_gt_ids
-            or prediction_id
-            not in evaluated_prediction_ids
-        ):
+        if gt_id not in valid_gt_ids or prediction_id not in evaluated_prediction_ids:
             continue
 
         gt_size = gt_sizes[gt_id]
-        prediction_size = prediction_sizes[
-            prediction_id
-        ]
+        prediction_size = prediction_sizes[prediction_id]
 
-        union = (
-            gt_size
-            + prediction_size
-            - intersection
-        )
+        union = gt_size + prediction_size - intersection
 
         if union > 0:
             iou_matrix[
@@ -360,11 +300,7 @@ def evaluate_instances(
         if iou_matrix.size > 0:
             cost_matrix = 1.0 - iou_matrix
 
-            row_indices, column_indices = (
-                linear_sum_assignment(
-                    cost_matrix
-                )
-            )
+            row_indices, column_indices = linear_sum_assignment(cost_matrix)
 
             matched = [
                 (
@@ -391,64 +327,26 @@ def evaluate_instances(
                 )
             ]
 
-        matched_gt_ids = {
-            gt_id
-            for gt_id, _, _ in matched
-        }
+        matched_gt_ids = {gt_id for gt_id, _, _ in matched}
 
-        matched_prediction_ids = {
-            prediction_id
-            for _, prediction_id, _ in matched
-        }
+        matched_prediction_ids = {prediction_id for _, prediction_id, _ in matched}
 
         true_positives = len(matched)
-        false_positives = (
-            len(evaluated_prediction_ids)
-            - len(matched_prediction_ids)
-        )
-        false_negatives = (
-            len(valid_gt_ids)
-            - len(matched_gt_ids)
-        )
+        false_positives = len(evaluated_prediction_ids) - len(matched_prediction_ids)
+        false_negatives = len(valid_gt_ids) - len(matched_gt_ids)
 
-        precision_denominator = (
-            true_positives
-            + false_positives
-        )
+        precision_denominator = true_positives + false_positives
 
-        recall_denominator = (
-            true_positives
-            + false_negatives
-        )
+        recall_denominator = true_positives + false_negatives
 
-        precision = (
-            true_positives
-            / precision_denominator
-            if precision_denominator
-            else 0.0
-        )
+        precision = true_positives / precision_denominator if precision_denominator else 0.0
 
-        recall = (
-            true_positives
-            / recall_denominator
-            if recall_denominator
-            else 0.0
-        )
+        recall = true_positives / recall_denominator if recall_denominator else 0.0
 
-        f1 = (
-            2.0
-            * precision
-            * recall
-            / (precision + recall)
-            if precision + recall
-            else 0.0
-        )
+        f1 = 2.0 * precision * recall / (precision + recall) if precision + recall else 0.0
 
         oversegmentation_ratio = (
-            len(evaluated_prediction_ids)
-            / len(valid_gt_ids)
-            if valid_gt_ids
-            else 0.0
+            len(evaluated_prediction_ids) / len(valid_gt_ids) if valid_gt_ids else 0.0
         )
 
         metric_rows.append(
@@ -457,21 +355,15 @@ def evaluate_instances(
                 threshold=float(threshold),
                 gt_valid=len(valid_gt_ids),
                 pred_total=len(prediction_sizes),
-                pred_eval=len(
-                    evaluated_prediction_ids
-                ),
-                pred_ignored_border=len(
-                    ignored_prediction_ids
-                ),
+                pred_eval=len(evaluated_prediction_ids),
+                pred_ignored_border=len(ignored_prediction_ids),
                 true_positives=true_positives,
                 false_positives=false_positives,
                 false_negatives=false_negatives,
                 precision=precision,
                 recall=recall,
                 f1=f1,
-                oversegmentation_ratio=(
-                    oversegmentation_ratio
-                ),
+                oversegmentation_ratio=(oversegmentation_ratio),
             )
         )
 
@@ -490,12 +382,8 @@ def evaluate_instances(
         matches=tuple(match_rows),
         valid_gt_ids=frozenset(valid_gt_ids),
         ignored_gt_ids=frozenset(ignored_gt_ids),
-        evaluated_prediction_ids=frozenset(
-            evaluated_prediction_ids
-        ),
-        ignored_prediction_ids=frozenset(
-            ignored_prediction_ids
-        ),
+        evaluated_prediction_ids=frozenset(evaluated_prediction_ids),
+        ignored_prediction_ids=frozenset(ignored_prediction_ids),
         iou_matrix=iou_matrix,
         gt_ids=gt_ids,
         prediction_ids=prediction_ids,

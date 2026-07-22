@@ -10,10 +10,7 @@ from batos.postprocessing.local_split_pipeline import run_auto_local_split
 def build_parser() -> argparse.ArgumentParser:
     """Create the automatic local-split parser."""
     parser = argparse.ArgumentParser(
-        description=(
-            "Estimate grain scale from a prediction and apply "
-            "BA-TOS-LS-AUTO."
-        )
+        description=("Estimate grain scale from a prediction and apply BA-TOS-LS-AUTO.")
     )
 
     parser.add_argument("labels")
@@ -45,11 +42,7 @@ def build_parser() -> argparse.ArgumentParser:
 def _configuration_from_args(
     args: argparse.Namespace,
 ) -> AutoLocalSplitConfig:
-    config = (
-        AutoLocalSplitConfig.paper()
-        if args.preset == "paper"
-        else AutoLocalSplitConfig.tile()
-    )
+    config = AutoLocalSplitConfig.paper() if args.preset == "paper" else AutoLocalSplitConfig.tile()
 
     overrides = {
         "merge_volume_factor": args.merge_factor,
@@ -65,11 +58,7 @@ def _configuration_from_args(
 
     return replace(
         config,
-        **{
-            key: value
-            for key, value in overrides.items()
-            if value is not None
-        },
+        **{key: value for key, value in overrides.items() if value is not None},
     )
 
 

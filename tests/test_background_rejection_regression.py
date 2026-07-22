@@ -8,7 +8,6 @@ from batos.markers.background import (
     reject_external_background,
 )
 
-
 TEST_DIR = Path(__file__).parent
 DATA_DIR = TEST_DIR / "data"
 REFERENCE_DIR = TEST_DIR / "reference"

@@ -41,9 +41,7 @@ def load_preset(path: str | Path) -> WorkflowPreset:
     description = str(metadata.get("description", "")).strip()
 
     if not name or not version:
-        raise ValueError(
-            f"Preset name and version are required in {source_path}"
-        )
+        raise ValueError(f"Preset name and version are required in {source_path}")
 
     return WorkflowPreset(
         name=name,
@@ -61,10 +59,7 @@ def list_presets(root: str | Path) -> tuple[WorkflowPreset, ...]:
     if not root_path.is_dir():
         raise FileNotFoundError(f"Preset directory not found: {root_path}")
 
-    presets = [
-        load_preset(path)
-        for path in sorted(root_path.glob("*.yaml"))
-    ]
+    presets = [load_preset(path) for path in sorted(root_path.glob("*.yaml"))]
 
     return tuple(presets)
 
@@ -84,9 +79,7 @@ def resolve_preset(
     if "@" in reference:
         name, version = reference.split("@", 1)
         matches = [
-            preset
-            for preset in presets
-            if preset.name == name and preset.version == version
+            preset for preset in presets if preset.name == name and preset.version == version
         ]
     else:
         matches = [preset for preset in presets if preset.name == reference]
@@ -96,10 +89,7 @@ def resolve_preset(
 
     if len(matches) > 1:
         identifiers = ", ".join(preset.identifier for preset in matches)
-        raise ValueError(
-            f"Preset reference is ambiguous: {reference}. Use one of: "
-            f"{identifiers}"
-        )
+        raise ValueError(f"Preset reference is ambiguous: {reference}. Use one of: {identifiers}")
 
     return matches[0]
 

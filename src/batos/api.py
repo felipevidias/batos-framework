@@ -1,11 +1,15 @@
 from __future__ import annotations
-from dataclasses import dataclass, field
-from pathlib import Path
-from typing import Any, Mapping
+
 import importlib
 import inspect
 import os
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
 import numpy as np
+
 
 @dataclass(slots=True)
 class SegmentOptions:
@@ -14,6 +18,7 @@ class SegmentOptions:
     output: str | Path | None = None
     keep_intermediates: bool = False
     overrides: Mapping[str, Any] = field(default_factory=dict)
+
 
 def _resolve_callable() -> Any:
     env_target = os.environ.get("BATOS_PIPELINE_CALLABLE")
@@ -41,9 +46,9 @@ def _resolve_callable() -> Any:
             failures.append(f"{module_name}:{attr_name} -> {exc}")
     raise RuntimeError(
         "Could not locate the existing complete BA-TOS pipeline.\n"
-        "Set BATOS_PIPELINE_CALLABLE='module:function'.\n\nTried:\n"
-        + "\n".join(failures)
+        "Set BATOS_PIPELINE_CALLABLE='module:function'.\n\nTried:\n" + "\n".join(failures)
     )
+
 
 def _call_compatible(function: Any, image: np.ndarray | str | Path, options: SegmentOptions) -> Any:
     params = set(inspect.signature(function).parameters)
@@ -64,6 +69,7 @@ def _call_compatible(function: Any, image: np.ndarray | str | Path, options: Seg
             kwargs[name] = image
             return function(**kwargs)
     return function(image, **kwargs)
+
 
 def segment(
     image: np.ndarray | str | Path,

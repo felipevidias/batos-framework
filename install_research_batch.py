@@ -1,9 +1,8 @@
 """Finalize installation of the BA-TOS research tooling batch."""
 
-from pathlib import Path
 import subprocess
 import sys
-
+from pathlib import Path
 
 SCRIPT_ENTRIES = {
     "batos-preset": "batos.cli.preset:main",
@@ -62,9 +61,7 @@ def main() -> None:
     pyproject = root / "pyproject.toml"
 
     if not pyproject.is_file():
-        raise SystemExit(
-            "Run this installer from the batos-framework repository root."
-        )
+        raise SystemExit("Run this installer from the batos-framework repository root.")
 
     update_pyproject(pyproject)
 

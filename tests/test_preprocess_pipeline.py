@@ -5,7 +5,6 @@ import numpy as np
 from batos.io import read_grayscale_volume
 from batos.preprocessing import preprocess_volume
 
-
 DATA_DIR = Path(__file__).parent / "data"
 
 

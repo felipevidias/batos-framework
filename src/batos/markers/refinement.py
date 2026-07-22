@@ -12,7 +12,6 @@ from batos.markers.background import (
     sphere_offsets,
 )
 
-
 ComponentSlice = tuple[slice, slice, slice]
 
 
@@ -121,9 +120,7 @@ def suppress_nearby_markers(
                 dtype=np.float64,
             )
 
-            distance_squared = float(
-                np.sum((position - accepted_position) ** 2)
-            )
+            distance_squared = float(np.sum((position - accepted_position) ** 2))
 
             if distance_squared < minimum_distance_squared:
                 keep = False
@@ -132,10 +129,7 @@ def suppress_nearby_markers(
         if keep:
             accepted.append(candidate)
 
-            if (
-                maximum_markers > 0
-                and len(accepted) >= maximum_markers
-            ):
+            if maximum_markers > 0 and len(accepted) >= maximum_markers:
                 rejected += max(
                     0,
                     len(ordered) - candidate_index - 1,
@@ -160,14 +154,10 @@ def refine_internal_dark_markers(
         raise ValueError("Flattened volume must be three-dimensional")
 
     if flattened_uint8.dtype != np.uint8:
-        raise TypeError(
-            f"Expected uint8 flattened volume, got {flattened_uint8.dtype}"
-        )
+        raise TypeError(f"Expected uint8 flattened volume, got {flattened_uint8.dtype}")
 
     if flattened_uint8.shape != internal_dark.shape:
-        raise ValueError(
-            "Flattened and internal-dark volumes must have equal shapes"
-        )
+        raise ValueError("Flattened and internal-dark volumes must have equal shapes")
 
     if config.connectivity not in (1, 2, 3):
         raise ValueError("Connectivity must be 1, 2 or 3")
@@ -209,9 +199,7 @@ def refine_internal_dark_markers(
         if component_slice is None:
             continue
 
-        component_mask = (
-            component_labels[component_slice] == component_id
-        )
+        component_mask = component_labels[component_slice] == component_id
 
         area = int(component_mask.sum())
 
@@ -279,9 +267,7 @@ def refine_internal_dark_markers(
             ]
         )
 
-        centroid = np.rint(
-            coordinates.mean(axis=0) + slice_origin
-        ).astype(int)
+        centroid = np.rint(coordinates.mean(axis=0) + slice_origin).astype(int)
 
         centroid_z = int(np.clip(centroid[0], 0, depth - 1))
         centroid_y = int(np.clip(centroid[1], 0, height - 1))
@@ -303,17 +289,9 @@ def refine_internal_dark_markers(
             ring_offsets,
         )
 
-        center_mean = (
-            float(center_values.mean())
-            if center_values.size
-            else 255.0
-        )
+        center_mean = float(center_values.mean()) if center_values.size else 255.0
 
-        ring_mean = (
-            float(ring_values.mean())
-            if ring_values.size
-            else 0.0
-        )
+        ring_mean = float(ring_values.mean()) if ring_values.size else 0.0
 
         ring_contrast = ring_mean - center_mean
 
@@ -412,9 +390,7 @@ def refine_internal_dark_markers(
         kept_candidates,
         start=1,
     ):
-        output_region = component_seed[
-            candidate.component_slice
-        ]
+        output_region = component_seed[candidate.component_slice]
 
         output_region[candidate.component_mask] = 255
 

@@ -44,9 +44,7 @@ def filter_labels_by_size(
     labels = np.asarray(labels)
 
     if labels.ndim != 3:
-        raise ValueError(
-            f"Expected a 3D label volume, got {labels.shape}"
-        )
+        raise ValueError(f"Expected a 3D label volume, got {labels.shape}")
 
     if minimum_size < 0:
         raise ValueError("minimum_size cannot be negative")
@@ -62,9 +60,7 @@ def filter_labels_by_size(
     positive_ids = ids[positive_mask]
     positive_counts = counts[positive_mask]
 
-    keep_ids = positive_ids[
-        positive_counts >= minimum_size
-    ]
+    keep_ids = positive_ids[positive_counts >= minimum_size]
 
     keep_mask = np.isin(labels_int, keep_ids)
 
@@ -79,9 +75,7 @@ def filter_labels_by_size(
 
     return SizeFilterResult(
         labels=output,
-        kept_original_ids=tuple(
-            int(label_id) for label_id in keep_ids
-        ),
+        kept_original_ids=tuple(int(label_id) for label_id in keep_ids),
         statistics={
             "labels_before": before,
             "labels_after": after,

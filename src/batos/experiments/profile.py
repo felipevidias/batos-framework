@@ -1,9 +1,9 @@
 """Wall-time and memory profiling for a full BA-TOS workflow."""
 
 import json
-from pathlib import Path
 import threading
 import time
+from pathlib import Path
 from typing import Any
 
 import psutil
@@ -59,9 +59,7 @@ def profile_workflow(
         "run_manifest": str(result.manifest_path),
     }
 
-    profile_path = Path(
-        output_path or result.output_dir / "performance_profile.json"
-    )
+    profile_path = Path(output_path or result.output_dir / "performance_profile.json")
     profile_path.parent.mkdir(parents=True, exist_ok=True)
     profile_path.write_text(
         json.dumps(payload, indent=2, sort_keys=True),
@@ -70,7 +68,7 @@ def profile_workflow(
 
     if verbose:
         print(f"[profile] elapsed = {elapsed:.3f} s")
-        print(f"[profile] peak RSS = {peak_rss / (1024 ** 2):.2f} MiB")
+        print(f"[profile] peak RSS = {peak_rss / (1024**2):.2f} MiB")
         print(f"[profile] wrote = {profile_path}")
 
     return profile_path

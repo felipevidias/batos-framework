@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Install the BA-TOS-LS/AUTO batch into an existing batos-framework checkout."""
 
-from pathlib import Path
 import shutil
 import subprocess
 import sys
-
+from pathlib import Path
 
 ROOT = Path.cwd()
 
@@ -51,9 +50,7 @@ def patch_project_scripts() -> None:
         try:
             start = lines.index("[project.scripts]") + 1
         except ValueError as error:
-            raise SystemExit(
-                "pyproject.toml does not contain [project.scripts]."
-            ) from error
+            raise SystemExit("pyproject.toml does not contain [project.scripts].") from error
 
         end = len(lines)
 
@@ -62,10 +59,7 @@ def patch_project_scripts() -> None:
                 end = index
                 break
 
-        insertion = [
-            f'{name} = "{target}"'
-            for name, target in missing.items()
-        ]
+        insertion = [f'{name} = "{target}"' for name, target in missing.items()]
 
         lines[end:end] = insertion
 
@@ -85,7 +79,7 @@ def patch_postprocessing_exports() -> None:
     path = require("src/batos/postprocessing/__init__.py")
 
     path.write_text(
-        '''from batos.postprocessing.disconnected import (
+        """from batos.postprocessing.disconnected import (
     DisconnectedSplitResult,
     DisconnectedSplitStatistics,
     split_disconnected_labels,
@@ -124,31 +118,20 @@ __all__ = [
     "split_large_labels",
     "split_large_labels_auto",
 ]
-''',
+""",
         encoding="utf-8",
     )
 
 
 def preserve_legacy_material() -> None:
-    recovery = (
-        Path.home()
-        / "Developer"
-        / "batos-recovery"
-        / "CodeReport_LysandreMacke"
-    )
+    recovery = Path.home() / "Developer" / "batos-recovery" / "CodeReport_LysandreMacke"
 
     if not recovery.exists():
         print()
         print("Legacy recovery checkout not found; skipping archival copy.")
         return
 
-    source_scripts = (
-        recovery
-        / "code"
-        / "segmentation"
-        / "batos"
-        / "paper_scripts"
-    )
+    source_scripts = recovery / "code" / "segmentation" / "batos" / "paper_scripts"
 
     destination_scripts = ROOT / "legacy" / "paper_scripts"
 
@@ -167,14 +150,10 @@ def preserve_legacy_material() -> None:
             "local_split_multi_iou_summary.csv"
         ): "batos_ls_summary.csv",
         (
-            "results_batos/paper_tables/"
-            "batos_local_split_auto/"
-            "local_split_auto_summary.csv"
+            "results_batos/paper_tables/batos_local_split_auto/local_split_auto_summary.csv"
         ): "batos_ls_auto_summary.csv",
         (
-            "results_batos/paper_tables/"
-            "batos_local_split_auto/"
-            "local_split_auto_by_threshold.csv"
+            "results_batos/paper_tables/batos_local_split_auto/local_split_auto_by_threshold.csv"
         ): "batos_ls_auto_by_threshold.csv",
     }
 
@@ -205,11 +184,7 @@ machine-specific paths and must not be imported by the framework.
 
 def update_gitignore() -> None:
     path = ROOT / ".gitignore"
-    existing = (
-        path.read_text(encoding="utf-8").splitlines()
-        if path.exists()
-        else []
-    )
+    existing = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
 
     for entry in ("runs/", ".DS_Store"):
         if entry not in existing:

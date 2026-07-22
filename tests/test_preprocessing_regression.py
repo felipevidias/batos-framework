@@ -6,7 +6,6 @@ import numpy as np
 from batos.io import read_grayscale_volume
 from batos.preprocessing import flatten_volume_uint8, robust_uint8
 
-
 TEST_DIR = Path(__file__).parent
 DATA_DIR = TEST_DIR / "data"
 REFERENCE_DIR = TEST_DIR / "reference"

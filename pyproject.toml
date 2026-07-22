@@ -55,10 +55,37 @@ batos-profile-workflow = "batos.cli.profile_workflow:main"
 where = ["src"]
 
 [tool.pytest.ini_options]
+minversion = "9"
 testpaths = ["tests"]
-addopts = "-ra"
+log_level = "INFO"
+xfail_strict = true
+
+addopts = """
+-ra
+--strict-config
+--strict-markers
+"""
+
+filterwarnings = [
+    "error",
+]
 
 [tool.ruff]
 extend-exclude = ["legacy", "references/legacy"]
 line-length = 100
-target-version = "py312"
+
+
+[tool.ruff.lint]
+extend-select = [
+    "B",
+    "I",
+    "UP",
+]
+
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unreachable = true
+show_error_codes = true
+pretty = true

@@ -10,10 +10,7 @@ from batos.trees.pipeline import extract_tos_seed
 def build_parser() -> argparse.ArgumentParser:
     """Build the command-line argument parser."""
     parser = argparse.ArgumentParser(
-        description=(
-            "Autodual Tree-of-Shapes seed extraction "
-            "for BA-TOS segmentation."
-        )
+        description=("Autodual Tree-of-Shapes seed extraction for BA-TOS segmentation.")
     )
 
     parser.add_argument("image")
@@ -193,12 +190,8 @@ def main() -> None:
         support_area_max=args.support_area_max,
         support_max_steps=args.support_max_steps,
         require_max_support=args.require_max_support,
-        support_area_ratio_preferred=(
-            args.support_area_ratio_preferred
-        ),
-        support_area_ratio_width=(
-            args.support_area_ratio_width
-        ),
+        support_area_ratio_preferred=(args.support_area_ratio_preferred),
+        support_area_ratio_width=(args.support_area_ratio_width),
         support_contrast_norm=args.support_contrast_norm,
         delta_norm=args.delta_norm,
         area_preferred_position=args.area_preferred_position,

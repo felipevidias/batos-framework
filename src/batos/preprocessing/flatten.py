@@ -17,8 +17,7 @@ def flatten_volume_uint8(
 
     if volume_uint8.dtype != np.uint8:
         raise TypeError(
-            f"Expected uint8 input, got {volume_uint8.dtype}. "
-            "Apply robust_uint8 first."
+            f"Expected uint8 input, got {volume_uint8.dtype}. Apply robust_uint8 first."
         )
 
     if lambda_xy <= 0:

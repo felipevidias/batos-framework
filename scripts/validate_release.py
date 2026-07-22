@@ -1,10 +1,9 @@
 from __future__ import annotations
 
-from pathlib import Path
 import re
 import subprocess
 import sys
-
+from pathlib import Path
 
 REQUIRED_FILES = (
     "README.md",
@@ -42,13 +41,15 @@ def main() -> None:
     run([sys.executable, "-m", "compileall", "-q", "src"])
     run(["ruff", "check", "."])
     run(["pytest", "-q"])
-    run([
-        sys.executable,
-        "scripts/check_manifest.py",
-        "manifests/crops_12.template.csv",
-        "--expected-rows",
-        "12",
-    ])
+    run(
+        [
+            sys.executable,
+            "scripts/check_manifest.py",
+            "manifests/crops_12.template.csv",
+            "--expected-rows",
+            "12",
+        ]
+    )
 
     print("Release validation passed for v0.1.0")
 

@@ -1,8 +1,9 @@
 """Configuration helpers for reproducible BA-TOS experiments."""
 
+from collections.abc import Mapping
 from copy import deepcopy
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any
 
 import yaml
 
@@ -45,11 +46,7 @@ def deep_merge(
     output = deepcopy(dict(base))
 
     for key, value in override.items():
-        if (
-            key in output
-            and isinstance(output[key], dict)
-            and isinstance(value, Mapping)
-        ):
+        if key in output and isinstance(output[key], dict) and isinstance(value, Mapping):
             output[key] = deep_merge(output[key], value)
         else:
             output[key] = deepcopy(value)
@@ -78,9 +75,7 @@ def set_dotted_value(
             current[part] = child
 
         if not isinstance(child, dict):
-            raise ValueError(
-                f"Cannot set {dotted_key!r}: {part!r} is not a mapping"
-            )
+            raise ValueError(f"Cannot set {dotted_key!r}: {part!r} is not a mapping")
 
         current = child
 

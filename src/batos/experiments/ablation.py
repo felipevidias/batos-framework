@@ -1,9 +1,10 @@
 """Reproducible BA-TOS ablation experiment runner."""
 
-from dataclasses import dataclass
 import json
+from collections.abc import Mapping
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any
 
 import pandas as pd
 
@@ -188,9 +189,7 @@ def run_ablation(
         try:
             config = load_yaml_mapping(variant.config_path)
             result = run_full_pipeline(config, verbose=verbose)
-            metric_rows.extend(
-                _metric_rows_from_manifest(variant, result.manifest)
-            )
+            metric_rows.extend(_metric_rows_from_manifest(variant, result.manifest))
             status_rows.append(
                 {
                     "variant": variant.name,

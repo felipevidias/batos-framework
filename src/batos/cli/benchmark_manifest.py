@@ -63,9 +63,7 @@ def main() -> None:
     )
 
     auto_config = (
-        AutoLocalSplitConfig.paper()
-        if args.preset == "paper"
-        else AutoLocalSplitConfig.tile()
+        AutoLocalSplitConfig.paper() if args.preset == "paper" else AutoLocalSplitConfig.tile()
     )
 
     run_manifest_benchmark(
@@ -75,11 +73,7 @@ def main() -> None:
         thresholds=args.thresholds,
         minimum_gt_area=args.min_gt_area,
         ignore_gt_border=not args.keep_gt_border,
-        method_filter=(
-            args.method_filter
-            if args.method_filter
-            else None
-        ),
+        method_filter=(args.method_filter if args.method_filter else None),
         manual_config=manual_config,
         auto_config=auto_config,
         disconnected_minimum_size=args.min_component_size,

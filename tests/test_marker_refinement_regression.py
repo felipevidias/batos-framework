@@ -8,7 +8,6 @@ from batos.markers.refinement import (
     refine_internal_dark_markers,
 )
 
-
 TEST_DIR = Path(__file__).parent
 REFERENCE_DIR = TEST_DIR / "reference"
 MARKER_REFERENCE = REFERENCE_DIR / "markers"

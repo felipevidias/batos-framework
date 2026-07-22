@@ -13,28 +13,15 @@ from batos.evaluation.pipeline import (
 def parse_thresholds(value: str) -> tuple[float, ...]:
     """Parse a comma-separated list of IoU thresholds."""
     try:
-        thresholds = tuple(
-            float(item.strip())
-            for item in value.split(",")
-            if item.strip()
-        )
+        thresholds = tuple(float(item.strip()) for item in value.split(",") if item.strip())
     except ValueError as error:
-        raise argparse.ArgumentTypeError(
-            "Thresholds must be comma-separated numbers"
-        ) from error
+        raise argparse.ArgumentTypeError("Thresholds must be comma-separated numbers") from error
 
     if not thresholds:
-        raise argparse.ArgumentTypeError(
-            "At least one threshold is required"
-        )
+        raise argparse.ArgumentTypeError("At least one threshold is required")
 
-    if any(
-        threshold < 0.0 or threshold > 1.0
-        for threshold in thresholds
-    ):
-        raise argparse.ArgumentTypeError(
-            "Thresholds must be between zero and one"
-        )
+    if any(threshold < 0.0 or threshold > 1.0 for threshold in thresholds):
+        raise argparse.ArgumentTypeError("Thresholds must be between zero and one")
 
     return thresholds
 
@@ -42,10 +29,7 @@ def parse_thresholds(value: str) -> tuple[float, ...]:
 def build_parser() -> argparse.ArgumentParser:
     """Create the evaluation argument parser."""
     parser = argparse.ArgumentParser(
-        description=(
-            "Evaluate 3D instance labels using IoU and "
-            "Hungarian one-to-one matching."
-        )
+        description=("Evaluate 3D instance labels using IoU and Hungarian one-to-one matching.")
     )
 
     parser.add_argument(

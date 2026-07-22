@@ -14,7 +14,6 @@ from batos.trees import (
     build_autodual_candidates,
 )
 
-
 TEST_DIR = Path(__file__).parent
 REFERENCE_DIR = TEST_DIR / "reference"
 TOS_REFERENCE_DIR = REFERENCE_DIR / "tos"

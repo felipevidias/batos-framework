@@ -80,9 +80,7 @@ def main() -> None:
         ring_outer=args.ring_outer,
         center_dark_max=args.center_dark_max,
         min_ring_contrast=args.min_ring_contrast,
-        max_ring_external_coverage=(
-            args.max_ring_external_coverage
-        ),
+        max_ring_external_coverage=(args.max_ring_external_coverage),
         nms_min_distance=args.nms_min_dist,
     )
 

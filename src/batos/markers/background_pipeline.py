@@ -11,7 +11,6 @@ from batos.markers.background import (
 )
 from batos.preprocessing import robust_uint8
 
-
 REPORT_FIELDS = (
     "seed_component",
     "output_label",
@@ -85,21 +84,11 @@ def run_background_rejection(
     )
 
     dark_mask_path = output_dir / f"{prefix}_dark_mask.tif"
-    external_dark_path = (
-        output_dir / f"{prefix}_external_dark_background.tif"
-    )
-    internal_dark_path = (
-        output_dir / f"{prefix}_internal_dark_candidates.tif"
-    )
-    output_seed_path = (
-        output_dir / f"{prefix}_bgreject_seed_raw.tif"
-    )
-    centroids_path = (
-        output_dir / f"{prefix}_bgreject_seed_centroids.tif"
-    )
-    report_path = (
-        output_dir / f"{prefix}_bgreject_report.csv"
-    )
+    external_dark_path = output_dir / f"{prefix}_external_dark_background.tif"
+    internal_dark_path = output_dir / f"{prefix}_internal_dark_candidates.tif"
+    output_seed_path = output_dir / f"{prefix}_bgreject_seed_raw.tif"
+    centroids_path = output_dir / f"{prefix}_bgreject_seed_centroids.tif"
+    report_path = output_dir / f"{prefix}_bgreject_report.csv"
 
     write_volume(dark_mask_path, result.dark_mask)
     write_volume(external_dark_path, result.external_dark)
@@ -121,34 +110,13 @@ def run_background_rejection(
             f"percentile={statistics['dark_percentile_value']:.3f}, "
             f"dark_threshold={statistics['dark_threshold']}"
         )
-        print(
-            "[bgreject] dark voxels     = "
-            f"{statistics['dark_voxels']}"
-        )
-        print(
-            "[bgreject] external dark   = "
-            f"{statistics['external_dark_voxels']}"
-        )
-        print(
-            "[bgreject] internal dark   = "
-            f"{statistics['internal_dark_voxels']}"
-        )
-        print(
-            "[bgreject] raw seed comps  = "
-            f"{statistics['raw_seed_components']}"
-        )
-        print(
-            "[bgreject] candidates pre-NMS = "
-            f"{statistics['candidates_before_nms']}"
-        )
-        print(
-            "[bgreject] rejected by NMS = "
-            f"{statistics['rejected_by_nms']}"
-        )
-        print(
-            "[bgreject] kept final      = "
-            f"{statistics['kept_candidates']}"
-        )
+        print(f"[bgreject] dark voxels     = {statistics['dark_voxels']}")
+        print(f"[bgreject] external dark   = {statistics['external_dark_voxels']}")
+        print(f"[bgreject] internal dark   = {statistics['internal_dark_voxels']}")
+        print(f"[bgreject] raw seed comps  = {statistics['raw_seed_components']}")
+        print(f"[bgreject] candidates pre-NMS = {statistics['candidates_before_nms']}")
+        print(f"[bgreject] rejected by NMS = {statistics['rejected_by_nms']}")
+        print(f"[bgreject] kept final      = {statistics['kept_candidates']}")
 
         rejection_keys = (
             "seed_area",
@@ -160,10 +128,7 @@ def run_background_rejection(
         )
 
         for key in rejection_keys:
-            print(
-                f"[bgreject] rejected {key:<25} = "
-                f"{statistics[f'rejected_{key}']}"
-            )
+            print(f"[bgreject] rejected {key:<25} = {statistics[f'rejected_{key}']}")
 
         print(f"[bgreject] wrote = {output_dir}")
 

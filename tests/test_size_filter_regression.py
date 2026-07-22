@@ -5,7 +5,6 @@ import numpy as np
 from batos.io import read_grayscale_volume
 from batos.postprocessing import filter_labels_by_size
 
-
 TEST_DIR = Path(__file__).parent
 REFERENCE_DIR = TEST_DIR / "reference"
 

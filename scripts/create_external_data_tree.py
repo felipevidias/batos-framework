@@ -3,7 +3,6 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-
 DATA_DIRS = (
     "raw/EFRGP01_00",
     "raw/EFRGP01_01",

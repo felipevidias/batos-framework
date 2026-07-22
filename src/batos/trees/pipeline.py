@@ -1,10 +1,9 @@
 """End-to-end Tree-of-Shapes seed extraction pipeline."""
 
-from collections.abc import Mapping
 import csv
+from collections.abc import Mapping
 from dataclasses import asdict, dataclass
 from pathlib import Path
-
 
 from batos.io import read_grayscale_volume, write_volume
 from batos.markers.tos_seed import (
@@ -18,7 +17,6 @@ from batos.trees.autodual import (
     Candidate,
     build_autodual_candidates,
 )
-
 
 CANDIDATE_FIELDS = (
     "rank",
@@ -77,10 +75,7 @@ def write_candidate_csv(
         writer.writeheader()
 
         for rank, candidate in enumerate(candidates, start=1):
-            row = {
-                field: candidate.get(field, "")
-                for field in CANDIDATE_FIELDS
-            }
+            row = {field: candidate.get(field, "") for field in CANDIDATE_FIELDS}
             row["rank"] = rank
             writer.writerow(row)
 
@@ -101,13 +96,9 @@ def write_tos_report(
         report.write("Autodual ToSConOp seed extraction report\n")
         report.write("========================================\n\n")
         report.write(
-            "Concept: MIN-like dark ToS cores validated/scored "
-            "by MAX-like ancestor support.\n"
+            "Concept: MIN-like dark ToS cores validated/scored by MAX-like ancestor support.\n"
         )
-        report.write(
-            "Downstream protocol remains Macke-style "
-            "centroid watershed.\n\n"
-        )
+        report.write("Downstream protocol remains Macke-style centroid watershed.\n\n")
 
         report.write("Command parameters:\n")
         for key, value in parameters.items():
@@ -163,24 +154,15 @@ def extract_tos_seed(
             sigma_z=flatten_sigma_z,
         )
 
-        tos_input_path = (
-            output_dir
-            / f"{base}_tosconop_autodual_flattened_8u.tif"
-        )
+        tos_input_path = output_dir / f"{base}_tosconop_autodual_flattened_8u.tif"
     else:
         tos_input = image_uint8
 
-        tos_input_path = (
-            output_dir
-            / f"{base}_tosconop_autodual_input_8u.tif"
-        )
+        tos_input_path = output_dir / f"{base}_tosconop_autodual_input_8u.tif"
 
     write_volume(tos_input_path, tos_input)
 
-    log(
-        "[ToSConOp autodual] Building 3D Tree of Shapes "
-        "with Higra..."
-    )
+    log("[ToSConOp autodual] Building 3D Tree of Shapes with Higra...")
 
     tree_result = build_autodual_candidates(
         tos_input,
@@ -205,10 +187,7 @@ def extract_tos_seed(
         f"dark_alt_max={statistics['dark_alt_max']:.3f}"
     )
 
-    candidates_path = (
-        output_dir
-        / f"{base}_tosconop_autodual_candidates.csv"
-    )
+    candidates_path = output_dir / f"{base}_tosconop_autodual_candidates.csv"
 
     write_candidate_csv(
         candidates_path,
@@ -226,20 +205,11 @@ def extract_tos_seed(
         cleanup_config,
     )
 
-    seed_path = (
-        output_dir
-        / f"{base}_tosconop_autodual_seed_raw.tif"
-    )
+    seed_path = output_dir / f"{base}_tosconop_autodual_seed_raw.tif"
 
-    centroid_path = (
-        output_dir
-        / f"{base}_tosconop_autodual_seed_centroids.tif"
-    )
+    centroid_path = output_dir / f"{base}_tosconop_autodual_seed_centroids.tif"
 
-    report_path = (
-        output_dir
-        / f"{base}_tosconop_autodual_seed_report.txt"
-    )
+    report_path = output_dir / f"{base}_tosconop_autodual_seed_report.txt"
 
     write_volume(seed_path, cleanup_result.seed)
     write_volume(centroid_path, cleanup_result.centroids)
@@ -268,14 +238,8 @@ def extract_tos_seed(
     log(f"[ToSConOp autodual] Wrote centroids    : {centroid_path}")
     log(f"[ToSConOp autodual] Wrote candidates   : {candidates_path}")
     log(f"[ToSConOp autodual] Wrote report       : {report_path}")
-    log(
-        "[ToSConOp autodual] selected nodes     = "
-        f"{len(tree_result.candidates)}"
-    )
-    log(
-        "[ToSConOp autodual] seed voxels        = "
-        f"{cleanup_result.statistics['seed_voxels']}"
-    )
+    log(f"[ToSConOp autodual] selected nodes     = {len(tree_result.candidates)}")
+    log(f"[ToSConOp autodual] seed voxels        = {cleanup_result.statistics['seed_voxels']}")
     log(
         "[ToSConOp autodual] core components    = "
         f"{cleanup_result.statistics['num_components_kept']}"

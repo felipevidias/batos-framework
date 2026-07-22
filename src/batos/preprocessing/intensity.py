@@ -8,9 +8,7 @@ def robust_uint8(
 ) -> np.ndarray:
     """Convert a volume to uint8 using robust percentile normalization."""
     if not 0 <= percentile_low < percentile_high <= 100:
-        raise ValueError(
-            "Expected 0 <= percentile_low < percentile_high <= 100"
-        )
+        raise ValueError("Expected 0 <= percentile_low < percentile_high <= 100")
 
     array = np.asarray(volume)
 

@@ -124,16 +124,8 @@ def run_sensitivity(
                 verbose=verbose,
             )
             stages = result.manifest.get("stages", {})
-            evaluation = (
-                stages.get("evaluation")
-                if isinstance(stages, dict)
-                else None
-            )
-            metrics = (
-                evaluation.get("metrics", [])
-                if isinstance(evaluation, dict)
-                else []
-            )
+            evaluation = stages.get("evaluation") if isinstance(stages, dict) else None
+            metrics = evaluation.get("metrics", []) if isinstance(evaluation, dict) else []
 
             if metrics:
                 for metric in metrics:

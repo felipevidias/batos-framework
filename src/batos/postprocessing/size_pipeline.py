@@ -43,16 +43,9 @@ def run_size_filter(
 
     maximum_label = int(result.labels.max())
 
-    output_dtype = (
-        np.uint16
-        if maximum_label <= np.iinfo(np.uint16).max
-        else np.uint32
-    )
+    output_dtype = np.uint16 if maximum_label <= np.iinfo(np.uint16).max else np.uint32
 
-    output_path = (
-        output_dir
-        / f"{prefix}_min{minimum_size}_labels.tif"
-    )
+    output_path = output_dir / f"{prefix}_min{minimum_size}_labels.tif"
 
     write_volume(
         output_path,

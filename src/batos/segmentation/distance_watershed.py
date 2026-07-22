@@ -50,10 +50,7 @@ def make_ball(radius: int) -> np.ndarray:
         -radius : radius + 1,
     ]
 
-    return (
-        x * x + y * y + z * z
-        <= radius * radius
-    )
+    return x * x + y * y + z * z <= radius * radius
 
 
 def remove_small_foreground_objects(
@@ -87,19 +84,13 @@ def distance_watershed(
     markers = np.asarray(markers)
 
     if image.ndim != 3:
-        raise ValueError(
-            f"Expected a 3D image, got shape {image.shape}"
-        )
+        raise ValueError(f"Expected a 3D image, got shape {image.shape}")
 
     if markers.ndim != 3:
-        raise ValueError(
-            f"Expected 3D markers, got shape {markers.shape}"
-        )
+        raise ValueError(f"Expected 3D markers, got shape {markers.shape}")
 
     if image.shape != markers.shape:
-        raise ValueError(
-            "Image and marker volumes must have equal shapes"
-        )
+        raise ValueError("Image and marker volumes must have equal shapes")
 
     if config.connectivity not in (1, 2, 3):
         raise ValueError("Connectivity must be 1, 2 or 3")
@@ -108,9 +99,7 @@ def distance_watershed(
 
     marker_mask = markers > 0
 
-    marker_labels, raw_marker_components = ndi.label(
-        marker_mask
-    )
+    marker_labels, raw_marker_components = ndi.label(marker_mask)
 
     otsu_threshold = int(threshold_otsu(grayscale))
 
@@ -155,9 +144,7 @@ def distance_watershed(
 
     marker_labels[~foreground] = 0
 
-    marker_labels, markers_inside_foreground = ndi.label(
-        marker_labels > 0
-    )
+    marker_labels, markers_inside_foreground = ndi.label(marker_labels > 0)
 
     distance = ndi.distance_transform_edt(foreground)
 
@@ -175,12 +162,8 @@ def distance_watershed(
         "otsu_threshold": otsu_threshold,
         "used_threshold": used_threshold,
         "foreground_voxels": int(foreground.sum()),
-        "raw_marker_components": int(
-            raw_marker_components
-        ),
-        "markers_inside_foreground": int(
-            markers_inside_foreground
-        ),
+        "raw_marker_components": int(raw_marker_components),
+        "markers_inside_foreground": int(markers_inside_foreground),
         "final_labels": int(len(final_labels)),
     }
 

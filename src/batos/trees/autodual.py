@@ -1,7 +1,7 @@
 """Autodual Tree-of-Shapes candidate extraction."""
 
-from dataclasses import dataclass
 import warnings
+from dataclasses import dataclass
 
 import numpy as np
 
@@ -138,14 +138,10 @@ def build_autodual_candidates(
     image_uint8 = np.asarray(image_uint8)
 
     if image_uint8.ndim != 3:
-        raise ValueError(
-            f"Expected a three-dimensional volume, got {image_uint8.shape}"
-        )
+        raise ValueError(f"Expected a three-dimensional volume, got {image_uint8.shape}")
 
     if image_uint8.dtype != np.uint8:
-        raise TypeError(
-            f"Expected a uint8 volume, got {image_uint8.dtype}"
-        )
+        raise TypeError(f"Expected a uint8 volume, got {image_uint8.dtype}")
 
     tree, altitudes = hg.component_tree_tree_of_shapes_image3d(image_uint8)
 
@@ -168,23 +164,11 @@ def build_autodual_candidates(
     min_like = np.asarray(min_like_nodes, dtype=np.int64)
     max_like = np.asarray(max_like_nodes, dtype=np.int64)
 
-    max_min_height = (
-        float(np.max(height[min_like]))
-        if min_like.size
-        else 1.0
-    )
+    max_min_height = float(np.max(height[min_like])) if min_like.size else 1.0
 
-    max_max_height = (
-        float(np.max(height[max_like]))
-        if max_like.size
-        else 1.0
-    )
+    max_max_height = float(np.max(height[max_like])) if max_like.size else 1.0
 
-    average_min_area = (
-        float(np.average(area[min_like]))
-        if min_like.size
-        else 1.0
-    )
+    average_min_area = float(np.average(area[min_like])) if min_like.size else 1.0
 
     nonzero_values = image_uint8[image_uint8 > 0]
 
@@ -219,10 +203,7 @@ def build_autodual_candidates(
         if int(altitudes[node]) > dark_altitude_max:
             continue
 
-        delta_parent = (
-            int(altitudes[parent])
-            - int(altitudes[node])
-        )
+        delta_parent = int(altitudes[parent]) - int(altitudes[node])
 
         if delta_parent < config.delta_parent_min:
             continue
@@ -251,36 +232,22 @@ def build_autodual_candidates(
             )
         )
 
-        delta_score = clamp01(
-            delta_parent / max(1.0, config.delta_norm)
-        )
+        delta_score = clamp01(delta_parent / max(1.0, config.delta_norm))
 
         log_area = np.log(float(node_area) + 1.0)
         log_min = np.log(float(max(1, config.area_min)) + 1.0)
-        log_max = np.log(
-            float(max(config.area_min + 1, config.area_max)) + 1.0
-        )
+        log_max = np.log(float(max(config.area_min + 1, config.area_max)) + 1.0)
 
-        area_position = (
-            (log_area - log_min)
-            / max(1e-9, log_max - log_min)
-        )
+        area_position = (log_area - log_min) / max(1e-9, log_max - log_min)
 
         area_score = clamp01(
             1.0
-            - abs(
-                area_position
-                - config.area_preferred_position
-            )
+            - abs(area_position - config.area_preferred_position)
             / max(1e-9, config.area_preferred_width)
         )
 
         dark_score = clamp01(
-            (
-                dark_altitude_max
-                - float(altitudes[node])
-            )
-            / max(1.0, dark_altitude_max)
+            (dark_altitude_max - float(altitudes[node])) / max(1.0, dark_altitude_max)
         )
 
         support_score = 0.0
@@ -292,45 +259,24 @@ def build_autodual_candidates(
             support_area = int(area[support])
             support_height = float(height[support])
 
-            support_contrast = abs(
-                float(altitudes[support])
-                - float(altitudes[node])
-            )
+            support_contrast = abs(float(altitudes[support]) - float(altitudes[node]))
 
-            support_height_score = clamp01(
-                support_height
-                / max(1e-9, 0.10 * max_max_height)
-            )
+            support_height_score = clamp01(support_height / max(1e-9, 0.10 * max_max_height))
 
-            area_ratio = (
-                float(support_area)
-                / max(1.0, float(node_area))
-            )
+            area_ratio = float(support_area) / max(1.0, float(node_area))
 
             ratio_score = clamp01(
                 1.0
-                - abs(
-                    np.log(area_ratio + 1e-9)
-                    - np.log(
-                        config.support_area_ratio_preferred
-                    )
-                )
+                - abs(np.log(area_ratio + 1e-9) - np.log(config.support_area_ratio_preferred))
                 / max(
                     1e-9,
                     np.log(config.support_area_ratio_width),
                 )
             )
 
-            contrast_score = clamp01(
-                support_contrast
-                / max(1.0, config.support_contrast_norm)
-            )
+            contrast_score = clamp01(support_contrast / max(1.0, config.support_contrast_norm))
 
-            depth_score = clamp01(
-                1.0
-                - (support_steps - 1)
-                / max(1.0, config.support_max_steps)
-            )
+            depth_score = clamp01(1.0 - (support_steps - 1) / max(1.0, config.support_max_steps))
 
             support_score = (
                 0.35 * support_height_score
@@ -388,9 +334,7 @@ def build_autodual_candidates(
         "num_tree_nodes": int(len(parents)),
         "num_min_like_nodes": int(len(min_like)),
         "num_max_like_nodes": int(len(max_like)),
-        "num_candidates_after_autodual_scoring": int(
-            len(candidates)
-        ),
+        "num_candidates_after_autodual_scoring": int(len(candidates)),
         "max_min_height": float(max_min_height),
         "max_max_height": float(max_max_height),
         "avg_min_like_area": float(average_min_area),

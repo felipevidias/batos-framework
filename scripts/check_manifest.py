@@ -2,9 +2,8 @@ from __future__ import annotations
 
 import argparse
 import csv
-from pathlib import Path
 import sys
-
+from pathlib import Path
 
 REQUIRED_COLUMNS = {
     "include",
@@ -36,17 +35,13 @@ def main() -> None:
         columns = set(reader.fieldnames or [])
         missing = REQUIRED_COLUMNS - columns
         if missing:
-            raise SystemExit(
-                "Missing columns: " + ", ".join(sorted(missing))
-            )
+            raise SystemExit("Missing columns: " + ", ".join(sorted(missing)))
         rows = list(reader)
 
     errors: list[str] = []
 
     if len(rows) != args.expected_rows:
-        errors.append(
-            f"Expected {args.expected_rows} rows, found {len(rows)}"
-        )
+        errors.append(f"Expected {args.expected_rows} rows, found {len(rows)}")
 
     seen: set[tuple[str, str]] = set()
 
@@ -65,9 +60,7 @@ def main() -> None:
                 for column in ("image", "ground_truth"):
                     path = Path(row[column])
                     if not path.is_file():
-                        errors.append(
-                            f"Line {index}: missing {column}: {path}"
-                        )
+                        errors.append(f"Line {index}: missing {column}: {path}")
 
     if errors:
         print("Manifest validation failed:", file=sys.stderr)

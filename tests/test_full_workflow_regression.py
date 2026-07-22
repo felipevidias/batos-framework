@@ -5,7 +5,6 @@ import numpy as np
 from batos.io import read_grayscale_volume
 from batos.workflows import run_full_pipeline
 
-
 TEST_DIR = Path(__file__).parent
 DATA_DIR = TEST_DIR / "data"
 REFERENCE_DIR = TEST_DIR / "reference"

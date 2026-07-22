@@ -5,7 +5,6 @@ import pytest
 
 from batos.io import read_grayscale_volume, write_volume
 
-
 DATA_DIR = Path(__file__).parent / "data"
 
 

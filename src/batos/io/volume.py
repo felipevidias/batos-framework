@@ -21,8 +21,7 @@ def read_grayscale_volume(path: str | Path) -> np.ndarray:
 
     if volume.ndim != 3:
         raise ValueError(
-            f"Expected a 3D grayscale volume, got shape {volume.shape} "
-            f"for {file_path}"
+            f"Expected a 3D grayscale volume, got shape {volume.shape} for {file_path}"
         )
 
     return volume

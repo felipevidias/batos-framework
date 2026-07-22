@@ -1,9 +1,14 @@
 import subprocess
 import sys
+
 import batos
+
+
 def run(cmd):
     print("+", " ".join(cmd))
     subprocess.run(cmd, check=True)
+
+
 assert callable(batos.segment)
 assert "segment" in batos.__all__
 run([sys.executable, "-m", "compileall", "-q", "src"])

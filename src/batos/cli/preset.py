@@ -14,9 +14,7 @@ from batos.experiments.presets import (
 
 def build_parser() -> argparse.ArgumentParser:
     """Create the preset CLI parser."""
-    parser = argparse.ArgumentParser(
-        description="Manage versioned BA-TOS workflow presets."
-    )
+    parser = argparse.ArgumentParser(description="Manage versioned BA-TOS workflow presets.")
     parser.add_argument(
         "--root",
         default="configs/presets",

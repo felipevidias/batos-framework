@@ -43,10 +43,7 @@ def preprocess_volume(
     lambda_tag = str(lambda_xy).replace(".", "p")
 
     original_path = output_dir / f"{output_prefix}_original_8u.tif"
-    flattened_path = (
-        output_dir
-        / f"{output_prefix}_flatten_lambda{lambda_tag}_8u.tif"
-    )
+    flattened_path = output_dir / f"{output_prefix}_flatten_lambda{lambda_tag}_8u.tif"
 
     write_volume(original_path, original_uint8)
     write_volume(flattened_path, flattened_uint8)

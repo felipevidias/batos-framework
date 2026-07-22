@@ -67,9 +67,7 @@ def cleanup_seed(
     seed = np.asarray(seed)
 
     if seed.ndim != 3:
-        raise ValueError(
-            f"Expected a three-dimensional seed, got {seed.shape}"
-        )
+        raise ValueError(f"Expected a three-dimensional seed, got {seed.shape}")
 
     binary = seed > 0
 
@@ -107,10 +105,7 @@ def cleanup_seed(
     for region in regionprops(components):
         component_size = int(region.area)
 
-        if (
-            component_size < config.component_min
-            or component_size > config.component_max
-        ):
+        if component_size < config.component_min or component_size > config.component_max:
             continue
 
         kept_components += 1
@@ -124,9 +119,7 @@ def cleanup_seed(
             coordinates[:, 2],
         ] = 255
 
-        centroid_z, centroid_y, centroid_x = np.round(
-            region.centroid
-        ).astype(int)
+        centroid_z, centroid_y, centroid_x = np.round(region.centroid).astype(int)
 
         centroid_z = int(
             np.clip(
@@ -163,21 +156,9 @@ def cleanup_seed(
         "num_components_kept": int(kept_components),
         "seed_voxels": int(np.count_nonzero(cleaned_seed)),
         "seed_mean_0_255": float(np.mean(cleaned_seed)),
-        "component_size_min": (
-            int(min(component_sizes))
-            if component_sizes
-            else 0
-        ),
-        "component_size_max": (
-            int(max(component_sizes))
-            if component_sizes
-            else 0
-        ),
-        "component_size_mean": (
-            float(np.mean(component_sizes))
-            if component_sizes
-            else 0.0
-        ),
+        "component_size_min": (int(min(component_sizes)) if component_sizes else 0),
+        "component_size_max": (int(max(component_sizes)) if component_sizes else 0),
+        "component_size_mean": (float(np.mean(component_sizes)) if component_sizes else 0.0),
     }
 
     return SeedCleanupResult(

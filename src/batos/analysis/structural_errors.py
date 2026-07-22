@@ -74,11 +74,7 @@ def analyze_structural_errors(
 
     gt_sizes_all = label_sizes(ground_truth)
     pred_sizes = label_sizes(prediction)
-    ignored_border = (
-        border_label_ids(ground_truth)
-        if config.ignore_gt_border
-        else set()
-    )
+    ignored_border = border_label_ids(ground_truth) if config.ignore_gt_border else set()
     valid_gt = {
         gt_id
         for gt_id, size in gt_sizes_all.items()
@@ -88,9 +84,7 @@ def analyze_structural_errors(
     intersections = label_intersections(ground_truth, prediction)
 
     gt_neighbors: dict[int, set[int]] = {gt_id: set() for gt_id in valid_gt}
-    pred_neighbors: dict[int, set[int]] = {
-        pred_id: set() for pred_id in pred_sizes
-    }
+    pred_neighbors: dict[int, set[int]] = {pred_id: set() for pred_id in pred_sizes}
     edge_rows: list[dict[str, Any]] = []
 
     for (gt_id, pred_id), intersection in sorted(intersections.items()):
@@ -129,11 +123,7 @@ def analyze_structural_errors(
             classification = "missed"
         elif len(neighbors) == 1:
             pred_id = neighbors[0]
-            classification = (
-                "one_to_one"
-                if len(pred_neighbors[pred_id]) == 1
-                else "merge_member"
-            )
+            classification = "one_to_one" if len(pred_neighbors[pred_id]) == 1 else "merge_member"
         elif all(len(pred_neighbors[pred_id]) == 1 for pred_id in neighbors):
             classification = "split"
         else:
@@ -158,11 +148,7 @@ def analyze_structural_errors(
             classification = "spurious"
         elif len(neighbors) == 1:
             gt_id = neighbors[0]
-            classification = (
-                "one_to_one"
-                if len(gt_neighbors[gt_id]) == 1
-                else "split_member"
-            )
+            classification = "one_to_one" if len(gt_neighbors[gt_id]) == 1 else "split_member"
         elif all(len(gt_neighbors[gt_id]) == 1 for gt_id in neighbors):
             classification = "merge"
         else:
@@ -203,13 +189,9 @@ def analyze_structural_errors(
         "complex_prediction": complex_pred,
         "split_rate_gt": split_events / gt_count if gt_count else 0.0,
         "miss_rate_gt": count(gt_rows, "missed") / gt_count if gt_count else 0.0,
-        "merge_rate_prediction": (
-            merge_events / pred_count if pred_count else 0.0
-        ),
+        "merge_rate_prediction": (merge_events / pred_count if pred_count else 0.0),
         "spurious_rate_prediction": (
-            count(prediction_rows, "spurious") / pred_count
-            if pred_count
-            else 0.0
+            count(prediction_rows, "spurious") / pred_count if pred_count else 0.0
         ),
     }
 

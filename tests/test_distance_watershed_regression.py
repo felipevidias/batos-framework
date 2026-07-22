@@ -8,7 +8,6 @@ from batos.segmentation import (
     distance_watershed,
 )
 
-
 TEST_DIR = Path(__file__).parent
 DATA_DIR = TEST_DIR / "data"
 REFERENCE_DIR = TEST_DIR / "reference"

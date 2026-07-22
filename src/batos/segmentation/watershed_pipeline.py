@@ -47,20 +47,12 @@ def run_distance_watershed(
     )
 
     labels_path = output_dir / f"{prefix}_labels.tif"
-    foreground_path = (
-        output_dir / f"{prefix}_foreground_mask.tif"
-    )
-    markers_inside_path = (
-        output_dir / f"{prefix}_markers_inside_fg.tif"
-    )
+    foreground_path = output_dir / f"{prefix}_foreground_mask.tif"
+    markers_inside_path = output_dir / f"{prefix}_markers_inside_fg.tif"
 
     maximum_label = int(result.labels.max())
 
-    label_dtype = (
-        np.uint16
-        if maximum_label <= np.iinfo(np.uint16).max
-        else np.uint32
-    )
+    label_dtype = np.uint16 if maximum_label <= np.iinfo(np.uint16).max else np.uint32
 
     write_volume(
         labels_path,

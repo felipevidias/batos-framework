@@ -11,7 +11,6 @@ from batos.markers.refinement import (
 )
 from batos.preprocessing import robust_uint8
 
-
 REPORT_FIELDS = (
     "component_id",
     "new_label",
@@ -76,22 +75,14 @@ def run_marker_refinement(
     output_dir.mkdir(parents=True, exist_ok=True)
 
     # Original is loaded now for early shape/path validation.
-    original = robust_uint8(
-        read_grayscale_volume(original_path)
-    )
+    original = robust_uint8(read_grayscale_volume(original_path))
 
-    flattened = robust_uint8(
-        read_grayscale_volume(flattened_path)
-    )
+    flattened = robust_uint8(read_grayscale_volume(flattened_path))
 
-    internal_dark = read_grayscale_volume(
-        internal_dark_path
-    )
+    internal_dark = read_grayscale_volume(internal_dark_path)
 
     if original.shape != flattened.shape:
-        raise ValueError(
-            "Original and flattened volumes must have equal shapes"
-        )
+        raise ValueError("Original and flattened volumes must have equal shapes")
 
     result = refine_internal_dark_markers(
         flattened_uint8=flattened,
@@ -99,25 +90,13 @@ def run_marker_refinement(
         config=config,
     )
 
-    component_seed_path = (
-        output_dir
-        / f"{prefix}_batos_marker_components_raw.tif"
-    )
+    component_seed_path = output_dir / f"{prefix}_batos_marker_components_raw.tif"
 
-    centroids_path = (
-        output_dir
-        / f"{prefix}_batos_marker_centroids.tif"
-    )
+    centroids_path = output_dir / f"{prefix}_batos_marker_centroids.tif"
 
-    macke_seed16_path = (
-        output_dir
-        / f"{prefix}_batos_marker_seed16_for_macke.tif"
-    )
+    macke_seed16_path = output_dir / f"{prefix}_batos_marker_seed16_for_macke.tif"
 
-    report_path = (
-        output_dir
-        / f"{prefix}_batos_marker_report.csv"
-    )
+    report_path = output_dir / f"{prefix}_batos_marker_report.csv"
 
     write_volume(
         component_seed_path,
@@ -142,38 +121,14 @@ def run_marker_refinement(
     if verbose:
         statistics = result.statistics
 
-        print(
-            "[BA-TOS] internal dark components = "
-            f"{statistics['internal_dark_components']}"
-        )
-        print(
-            "[BA-TOS] candidates before NMS    = "
-            f"{statistics['candidates_before_nms']}"
-        )
-        print(
-            "[BA-TOS] rejected by NMS          = "
-            f"{statistics['rejected_by_nms']}"
-        )
-        print(
-            "[BA-TOS] kept markers             = "
-            f"{statistics['kept_markers']}"
-        )
-        print(
-            "[BA-TOS] rejected area       = "
-            f"{statistics['rejected_area']}"
-        )
-        print(
-            "[BA-TOS] rejected shape      = "
-            f"{statistics['rejected_shape']}"
-        )
-        print(
-            "[BA-TOS] rejected center     = "
-            f"{statistics['rejected_center']}"
-        )
-        print(
-            "[BA-TOS] rejected contrast   = "
-            f"{statistics['rejected_contrast']}"
-        )
+        print(f"[BA-TOS] internal dark components = {statistics['internal_dark_components']}")
+        print(f"[BA-TOS] candidates before NMS    = {statistics['candidates_before_nms']}")
+        print(f"[BA-TOS] rejected by NMS          = {statistics['rejected_by_nms']}")
+        print(f"[BA-TOS] kept markers             = {statistics['kept_markers']}")
+        print(f"[BA-TOS] rejected area       = {statistics['rejected_area']}")
+        print(f"[BA-TOS] rejected shape      = {statistics['rejected_shape']}")
+        print(f"[BA-TOS] rejected center     = {statistics['rejected_center']}")
+        print(f"[BA-TOS] rejected contrast   = {statistics['rejected_contrast']}")
         print(f"[BA-TOS] wrote = {output_dir}")
 
     return MarkerPipelineResult(
